@@ -1,0 +1,72 @@
+@layer tokens {
+  :root {
+    /* Colour */
+    --color-jade-100: #e8eeea;
+    --color-jade-200: #b8c9be;
+    --color-jade-300: #829d8d;
+    --color-jade-500: #536b5d;
+    --color-jade-600: #385249;
+    --color-jade-700: #2b423b;
+    --color-jade-800: #192c28;
+    --color-jade-900: #101e1b;
+    --color-ivory-100: #fffcf5;
+    --color-ivory-200: #f5f0e4;
+    --color-ivory-300: #f2e8d5;
+    --color-ivory-400: #e5dac5;
+    --color-ivory-500: #c9bda7;
+    --color-lime-100: #e9ffad;
+    --color-lime-300: #cbf65b;
+    --color-lime-400: #a9d83d;
+    --color-lime-600: #64851e;
+    --color-lime-800: #405912;
+    --color-coral-100: #ffd6cb;
+    --color-coral-300: #ff8066;
+    --color-coral-500: #e15d45;
+    --color-coral-700: #b74330;
+    --color-coral-900: #823023;
+    --color-white: #fff;
+
+    /* Typography */
+    --font-family-manrope: manrope, system-ui, sans-serif;
+    --font-size-12: 0.75rem;
+    --font-size-14: 0.875rem;
+    --font-size-16: 1rem;
+    --font-size-22: 1.375rem;
+    --font-size-26: 1.625rem;
+    --font-size-34: 2.125rem;
+    --font-weight-400: 400;
+    --font-weight-500: 500;
+    --font-weight-600: 600;
+    --font-weight-700: 700;
+
+    /* Spacing */
+    --spacing-2: 0.125rem;
+    --spacing-4: 0.25rem;
+    --spacing-8: 0.5rem;
+    --spacing-12: 0.75rem;
+    --spacing-16: 1rem;
+    --spacing-24: 1.5rem;
+    --spacing-32: 2rem;
+    --spacing-48: 3rem;
+    --spacing-64: 4rem;
+    --spacing-96: 6rem;
+
+    /* Radius */
+    --radius-0: 0;
+    --radius-2: 0.125rem;
+    --radius-4: 0.25rem;
+    --radius-8: 0.5rem;
+    --radius-12: 0.75rem;
+    --radius-16: 1rem;
+    --radius-24: 1.5rem;
+    --radius-full: 9999px;
+
+    /* Motion */
+    --duration-0: 0ms;
+    --duration-100: 100ms;
+    --duration-200: 200ms;
+    --duration-300: 300ms;
+    --duration-400: 400ms;
+    --duration-600: 600ms;
+  }
+}

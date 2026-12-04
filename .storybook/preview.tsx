@@ -1,5 +1,5 @@
-import { AppProviders } from '../src/app/providers';
 import '../src/styles.css';
+import { AppProviders } from '../src/app/providers';
 import { THEME, isThemePreference } from '../src/app/theme/theme';
 
 import type { Preview, ReactRenderer, StoryContext } from '@storybook/react-vite';

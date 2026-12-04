@@ -1,100 +1,102 @@
-.workspace-header {
-  align-items: center;
-  border-bottom: 1px solid var(--color-border-subtle);
-  display: flex;
-  gap: 24px;
-  justify-content: space-between;
-  padding-bottom: 28px;
-}
-
-.workspace-header__eyebrow {
-  color: var(--color-text-muted);
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  margin: 0;
-  text-transform: uppercase;
-}
-
-.workspace-header h1 {
-  color: var(--color-text-primary);
-  font-size: clamp(2rem, 5vw, 4rem);
-  letter-spacing: 0;
-  line-height: 0.95;
-  margin: 6px 0 0;
-}
-
-.workspace-header__trigger-button {
-  align-items: center;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  box-shadow: var(--shadow-xs);
-  color: var(--color-text-secondary);
-  display: flex;
-  font-size: 1.4rem;
-  gap: 10px;
-  height: 44px;
-  margin-left: auto;
-  min-width: 276px;
-  opacity: 1;
-  padding: 0 10px 0 14px;
-  transition: opacity 100ms 500ms;
-}
-
-.workspace-header__trigger-button span {
-  flex: 1;
-  text-align: left;
-}
-
-@media (width <= 760px) {
+@layer components {
   .workspace-header {
-    align-items: stretch;
-    flex-direction: column;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border-subtle);
+    display: flex;
+    gap: 24px;
+    justify-content: space-between;
+    padding-bottom: 28px;
+  }
+
+  .workspace-header__eyebrow {
+    color: var(--color-text-muted);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .workspace-header h1 {
+    color: var(--color-text-primary);
+    font-size: clamp(2rem, 5vw, 4rem);
+    letter-spacing: 0;
+    line-height: 0.95;
+    margin: 6px 0 0;
   }
 
   .workspace-header__trigger-button {
-    min-width: 0;
-    width: 100%;
+    align-items: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    box-shadow: var(--shadow-xs);
+    color: var(--color-text-secondary);
+    display: flex;
+    font-size: 1.4rem;
+    gap: 10px;
+    height: 44px;
+    margin-left: auto;
+    min-width: 276px;
+    opacity: 1;
+    padding: 0 10px 0 14px;
+    transition: opacity 100ms 500ms;
   }
-}
 
-.workspace-header__theme {
-  align-items: center;
-  color: var(--color-text-secondary);
-  display: flex;
-  font-size: 1.2rem;
-  gap: 8px;
-}
+  .workspace-header__trigger-button span {
+    flex: 1;
+    text-align: left;
+  }
 
-.workspace-header__theme select {
-  appearance: none;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  color: var(--color-text-primary);
-  font: inherit;
-  font-size: 1.4rem;
-  min-height: 36px;
-  padding: 6px 34px 6px 14px;
-}
+  .workspace-header__theme {
+    align-items: center;
+    color: var(--color-text-secondary);
+    display: flex;
+    font-size: 1.2rem;
+    gap: 8px;
+  }
 
-.workspace-header__theme-control {
-  display: inline-flex;
-  position: relative;
-}
+  .workspace-header__theme select {
+    appearance: none;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-text-primary);
+    font: inherit;
+    font-size: 1.4rem;
+    min-height: 36px;
+    padding: 6px 34px 6px 14px;
+  }
 
-.workspace-header__theme-control svg {
-  fill: none;
-  pointer-events: none;
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-}
+  .workspace-header__theme-control {
+    display: inline-flex;
+    position: relative;
+  }
 
-@media (width <= 760px) {
-  .workspace-header__trigger-button {
-    margin-left: 0;
+  .workspace-header__theme-control svg {
+    fill: none;
+    pointer-events: none;
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  @media (width <= 760px) {
+    .workspace-header {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .workspace-header__trigger-button {
+      min-width: 0;
+      width: 100%;
+    }
+  }
+
+  @media (width <= 760px) {
+    .workspace-header__trigger-button {
+      margin-left: 0;
+    }
   }
 }
