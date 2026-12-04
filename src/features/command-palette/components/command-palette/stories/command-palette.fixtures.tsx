@@ -132,11 +132,8 @@ export function withCommandPaletteFixture(
       <div className={styles.fixture}>
         <PaletteLauncher />
         {showStatus && (
-          <aside aria-label="Story fixture state" className={styles['fixture__panel']}>
-            <strong>Story fixture state</strong>
-            <p className={styles['fixture__hint']}>
-              Test readout — not part of the command palette.
-            </p>
+          <aside aria-label="Storybook readout" className="story-readout">
+            <strong>Storybook readout</strong>
             {context.parameters.showWorkspaceStatus && <WorkspaceStatus />}
             {context.parameters.showPaletteStatus && <PaletteStatus />}
           </aside>

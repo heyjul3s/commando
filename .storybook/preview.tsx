@@ -1,5 +1,6 @@
 import '../src/styles.css';
 import './docs.css';
+import './story-readout.css';
 import { AppProviders } from '../src/app/providers';
 import { THEME, isThemePreference } from '../src/app/theme/theme';
 

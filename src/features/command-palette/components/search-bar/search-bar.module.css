@@ -21,6 +21,7 @@
   .search-bar__input {
     background: transparent;
     border: 0;
+    border-radius: var(--radius-4);
     color: var(--color-text-primary);
     flex: 1;
     font-size: var(--font-size-interactive);
@@ -32,7 +33,7 @@
   }
 
   .search-bar__input:focus-visible {
-    outline: 2px solid var(--color-accent-primary);
+    outline: 2px solid currentcolor;
     outline-offset: 2px;
   }
 

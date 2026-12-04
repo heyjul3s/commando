@@ -1,0 +1,31 @@
+@layer components {
+  .story-readout {
+    background: var(--color-surface-base);
+    border: 1px dashed var(--color-border-strong);
+    border-radius: var(--radius-8);
+    color: var(--color-text-secondary);
+    display: grid;
+    font-size: var(--font-size-supporting);
+    gap: var(--spacing-4);
+    line-height: var(--line-height-supporting);
+    margin-block-start: var(--spacing-16);
+    overflow-wrap: anywhere;
+    padding: var(--spacing-12);
+  }
+
+  .story-readout > strong {
+    font-size: var(--font-size-supplementary);
+    letter-spacing: 0.06em;
+    margin-block-end: var(--spacing-4);
+    text-transform: uppercase;
+  }
+
+  .story-readout > p {
+    margin: 0;
+  }
+
+  .story-readout output {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-600);
+  }
+}

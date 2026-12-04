@@ -80,8 +80,9 @@ function HighlightStatus() {
   const highlightedCommand = getAvailableCommands(COMMANDS, query).filteredCommands[activeIndex];
 
   return createElement(
-    'div',
-    { style: { fontSize: '16px', lineHeight: 1.5, marginTop: 16 } },
+    'aside',
+    { 'aria-label': 'Storybook readout', className: 'story-readout' },
+    createElement('strong', null, 'Storybook readout'),
     createElement(
       'p',
       null,
@@ -92,7 +93,7 @@ function HighlightStatus() {
         highlightedCommand?.label ?? 'None',
       ),
     ),
-    createElement('p', null, 'Hover changes the highlight; it does not execute the command.'),
+    createElement('p', null, 'Hover previews a highlight. Select a command to run it.'),
   );
 }
 
@@ -103,9 +104,15 @@ function SelectionStatus() {
   const selectedCommand = workspace.use.selectedCommand();
 
   return createElement(
-    'div',
-    { style: { fontSize: '16px', lineHeight: 1.5, marginTop: 16 } },
-    createElement('output', { 'aria-label': 'Palette state' }, isOpen ? 'Open' : 'Closed'),
+    'aside',
+    { 'aria-label': 'Storybook readout', className: 'story-readout' },
+    createElement('strong', null, 'Storybook readout'),
+    createElement(
+      'p',
+      null,
+      'Palette: ',
+      createElement('output', { 'aria-label': 'Palette state' }, isOpen ? 'Open' : 'Closed'),
+    ),
     createElement(
       'p',
       null,
@@ -124,14 +131,17 @@ export const withAvailableCommandsFixture: Decorator = (Story, context) => {
     ...fixture,
     children: createElement(
       'div',
-      {
-        style: {
-          background: 'var(--color-surface-floating)',
-          color: 'var(--color-text-primary)',
-          width: 'min(560px, 90vw)',
+      { style: { width: 'min(560px, 90vw)' } },
+      createElement(
+        'div',
+        {
+          style: {
+            background: 'var(--color-surface-floating)',
+            color: 'var(--color-text-primary)',
+          },
         },
-      },
-      Story({ args: { ...context.args, listboxId } }),
+        Story({ args: { ...context.args, listboxId } }),
+      ),
       context.parameters.showHighlightStatus ? createElement(HighlightStatus) : null,
       context.parameters.showSelectionStatus ? createElement(SelectionStatus) : null,
     ),

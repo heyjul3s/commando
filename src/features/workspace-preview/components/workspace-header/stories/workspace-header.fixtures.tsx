@@ -14,11 +14,9 @@ function PaletteStatus() {
   const isOpen = palette.use.isOpen();
 
   return (
-    <aside aria-label="Story fixture state" className={styles['fixture__panel']}>
-      <strong>Story fixture state</strong>
-      <p className={styles['fixture__hint']}>
-        This test readout is separate from the header. The dialog is not mounted here.
-      </p>
+    <aside aria-label="Storybook readout" className="story-readout">
+      <strong>Storybook readout</strong>
+      <p>The dialog is omitted in this story.</p>
       <p>
         Palette: <output aria-label="Palette status">{isOpen ? 'Open' : 'Closed'}</output>
       </p>

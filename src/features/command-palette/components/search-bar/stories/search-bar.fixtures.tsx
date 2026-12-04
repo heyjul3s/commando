@@ -97,21 +97,8 @@ function StoreStatus() {
   const recentIds = workspace.use.recentCommandIds();
 
   return (
-    <aside
-      aria-label="Story fixture state"
-      style={{
-        background: 'var(--color-surface-base)',
-        border: '1px dashed var(--color-border-strong)',
-        borderRadius: 8,
-        color: 'var(--color-text-secondary)',
-        fontSize: '16px',
-        lineHeight: 1.5,
-        marginTop: '0.625rem',
-        padding: '0.625rem',
-      }}
-    >
-      <strong style={{ fontSize: '18px' }}>Story fixture state</strong>
-      <p style={{ fontSize: '14px' }}>Test readout — not part of the SearchBar component.</p>
+    <aside aria-label="Storybook readout" className="story-readout">
+      <strong>Storybook readout</strong>
       <p>
         Query: <output aria-label="Stored query">{query}</output>
       </p>

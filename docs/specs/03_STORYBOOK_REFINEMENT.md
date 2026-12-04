@@ -68,14 +68,15 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 
 ### Stage 4 — Verification and human review
 
-- [ ] Verify the built Storybook, check links and representative stories in both themes, and run the automated checks. Record results against the acceptance criteria and present the revised docs for review.
+- [x] Verify the built Storybook, check links and representative stories in both themes, run the automated checks, and prepare the revised docs for review.
+- [ ] Record maintainer sign-off on the revised navigation and representative pages.
 
 ## Acceptance criteria
 
 - [x] **AC-01** From Getting Started, readers can reach token guidance, both feature overviews, and each component's overview and key stories. Navigation labels identify the destination, and affected internal links resolve.
 - [x] **AC-02** Each component overview explains its purpose and integration needs near the start, with a representative preview. Additional examples and maintainer details are easy to find. Documented states match the rendered examples.
 - [x] **AC-03** Representative documentation, including Design Tokens, is readable at desktop and narrow viewport widths, including 320 CSS px where applicable under WCAG 2.2 AA reflow requirements. No unnecessary page-wide horizontal overflow occurs. At 200% text enlargement, prose and essential navigation remain usable. Long prose and full-width examples are sized independently. Content requiring two-dimensional presentation may use contained scrolling where appropriate.
-- [ ] **AC-04** Live token samples render their intended themes, ordinary stories follow the toolbar, and explicit overrides remain scoped. Existing story interactions and automated accessibility checks pass.
+- [x] **AC-04** Live token samples render their intended themes, ordinary stories follow the toolbar, and explicit overrides remain scoped. Existing story interactions and automated accessibility checks pass.
 - [ ] **AC-05** The Storybook production build and applicable lint checks pass. The maintainer reviews the revised navigation and representative pages.
 
 ## Verification
@@ -109,10 +110,20 @@ The docs stylesheet limits top-level prose to 68 characters of measure and uses 
 
 Chromium checked all 13 authored pages at 1100px, 360px and 320px, including 1100px and 320px with a 32px browser font default. No page-wide horizontal overflow was detected. At the normal desktop default, prose measured 653px at 16px with a 24px line height, while the Search Bar canvas retained 1000px. The narrow manager's menu and Design Tokens link were usable by keyboard at 200% text size. The light and dark samples' primary copy measured 16.68:1 and 13.35:1 contrast respectively and scaled to 32px. The Storybook build, lint and CSS checks passed, and all 60 Storybook browser tests passed during the stage.
 
+### Stage 4 — Integrated verification
+
+The production Storybook and app builds, lint, and all 60 Storybook browser tests passed. The palette keyboard-selection test still emitted the existing React `act()` warnings. All 67 internal routes resolve against the final index, and Getting Started remains the default entry.
+
+Chromium loaded the built manager and direct docs and story URLs at a local `/commando/storybook/` mount. The checked JavaScript, CSS, and font assets resolved. The sidebar and workspace stories followed the toolbar. The deliberate Dark sidebar example left the next story in the toolbar theme. The token samples retained their light and dark colours independently, and the same-origin app's saved preference remained System.
+
+Rechecked all 13 authored pages at 1100px, 360px and 320px, including 200% text at 1100px and 320px. No page-wide horizontal overflow was detected. Keyboard navigation and visible link focus worked in the 320px manager, and the sample contrast checks passed. Review captures are ready for the maintainer.
+
+Available Commands now places its live state beneath the component preview, in a labeled Storybook readout. Search Bar, Command Palette and Workspace Header use the same treatment. Lint, the Storybook build and all 60 browser tests passed after the change. Chromium verified the hover readout updates and fits at 320px and 900px in Light and Dark.
+
 ## Completion summary
 
-- **Outcome:** Navigation, component guides, and the responsive legibility pass are ready for review.
-- **Verification results:** AC-01 through AC-03 verified. See the stage notes for link, story, reflow, contrast, and keyboard checks.
-- **Outstanding issues:** Stage 4 integrated verification and maintainer review remain pending.
+- **Outcome:** Navigation, component guides, and responsive legibility passed integrated verification and are ready for final review.
+- **Verification results:** AC-01 through AC-04 verified. The production build and lint portions of AC-05 passed. See Stage 4 for test totals, browser checks, and warnings.
+- **Outstanding issues:** AC-05 remains open for maintainer review.
 - **Deferred work:** See out-of-scope items above.
-- **Related commits or pull requests:** Pending implementation.
+- **Related commits or pull requests:** `fd049f6` (navigation), `178d11d` (component and feature guides), and `d29c55e` (responsive legibility). Stage 4 verification notes are in the working tree.
