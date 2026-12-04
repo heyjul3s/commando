@@ -2,7 +2,7 @@
 
 - **Created:** 2026-12-04
 - **Updated:** 2026-12-04
-- **Status:** In-Progress
+- **Status:** Complete
 
 ## Objective
 
@@ -79,7 +79,7 @@ Work through these stages in order. Run each stage's checks and record the resul
 
 - [x] Once consumers are migrated, remove superseded declarations and any temporary aliases. Check for unresolved custom property references.
 - [x] Run the full checks in Verification against the resulting implementation. Record results and evidence against the acceptance criteria, including any checks that could not run.
-- [ ] Present the app and Storybook in both themes for the human maintainer review required by AC-06. Record the outcome, reconcile any outstanding criteria, and report final verification results.
+- [x] Present the app and Storybook in both themes for the human maintainer review required by AC-06. Record the outcome, reconcile any outstanding criteria, and report final verification results.
 
 ## Acceptance criteria
 
@@ -88,7 +88,7 @@ Work through these stages in order. Run each stage's checks and record the resul
 - [x] **AC-03** Light, Dark and System work through first render, reload, OS preference changes, and unavailable storage. Computed `color-scheme` matches the resolved theme. Storybook theme controls leave the app preference untouched, and explicit story overrides stay scoped.
 - [x] **AC-04** Text, meaningful control boundaries, focus indicators and interaction states satisfy applicable WCAG 2.2 AA contrast requirements against their actual rendered surfaces. Normal text achieves at least 4.5:1, large text at least 3:1, and applicable non-text visual information at least 3:1. The active command is identifiable without relying on hue alone. Theme-specific examples in Storybook reflect the actual CSS mappings.
 - [x] **AC-05** Existing component, interaction and theme checks pass. Lint, type checks, and both production builds pass.
-- [ ] **AC-06** The migrated application and Storybook have been reviewed by the human maintainer in both themes, with no unintended visual or functional regressions. Visual refinements beyond foundation migration are deferred to subsequent specifications.
+- [x] **AC-06** The migrated application and Storybook have been reviewed by the human maintainer in both themes, with no unintended visual or functional regressions. Visual refinements beyond foundation migration are deferred to subsequent specifications.
 
 ## Verification
 
@@ -132,11 +132,11 @@ The follow-up verification passed lint, both builds, all 151 Vitest tests, and a
 
 ## Completion summary
 
-- **Outcome:** Foundation implementation and engineering verification complete. App, palette, and Storybook screenshots in both themes were prepared for maintainer review.
-- **Verification results:** AC-01 through AC-05 addressed. Lint, both production builds, 151 Vitest tests, and 42 Playwright tests passed. See Stage 5 notes for the browser checks and warnings.
-- **Outstanding issues:** AC-06 remains open until the maintainer reviews the app and Storybook in both themes.
-- **Deferred work:** Storybook readability and legibility improvements, further visual refinement, and the out-of-scope items above.
-- **Related commits or pull requests:** `ec092a5` (Stage 2), `6c1449e` (Stage 3), and `c91f4a2` (Stage 4). Stage 5 changes are in the working tree.
+- **Outcome:** The app and Storybook share the implemented design foundations and restored original palette. The maintainer accepted the foundation work.
+- **Verification results:** AC-01 through AC-06 are complete. Lint, both production builds, 151 Vitest tests, and 42 Playwright tests passed after the palette retrofit. Stage 5 notes record the browser checks and warnings.
+- **Outstanding issues:** No outstanding acceptance criteria for this specification.
+- **Deferred work:** Component visual refinement in SPEC-0002, Storybook refinement in SPEC-0003, and demo app uplift in SPEC-0004.
+- **Related commits or pull requests:** `ec092a5` (layered foundations), `6c1449e` (token and root sizing migration), `c91f4a2` (Storybook alignment), `f54eb6b` (token cleanup), and `7dae494` (original palette retrofit).
 
 - **Authored by:** Codex
 - **Reviewed by:** Human, ChatGPT
