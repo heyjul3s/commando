@@ -1,8 +1,8 @@
 import { act, renderHook } from '@testing-library/react';
-import { COMMANDS } from '../../../../shared/constants';
-import { AppProviders } from '../../../../app/providers/app-providers';
-import { useCommandPaletteStore } from '../../store';
-import { useWorkspacePreviewStore } from '../../../workspace-preview/store';
+import { COMMANDS } from '../../../../../shared/constants';
+import { AppProviders } from '../../../../../app/providers/app-providers';
+import { useCommandPaletteStore } from '../../../store';
+import { useWorkspacePreviewStore } from '../../../../workspace-preview/store';
 import { useAvailableCommands } from './use-available-commands';
 
 function setup() {
@@ -32,7 +32,7 @@ describe('use-available-commands', () => {
   it('shares selection with the store and resets it when query changes', () => {
     const { result } = setup();
     const handlers = result.current.list.actions.getCommandHandlers(COMMANDS[2], 2);
-    act(() => handlers.onMouseEnter());
+    act(() => handlers.onMouseMove());
     expect(result.current.palette.getState().activeIndex).toBe(2);
     act(() => result.current.palette.getState().actions.setQuery('settings'));
     expect(result.current.list.state.activeIndex).toBe(0);

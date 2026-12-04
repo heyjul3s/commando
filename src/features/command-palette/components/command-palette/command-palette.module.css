@@ -9,7 +9,7 @@
   }
 
   .command-palette {
-    background: var(--color-surface-raised);
+    background: var(--color-surface-floating);
     border: 1px solid var(--color-border-strong);
     border-radius: 8px;
     box-shadow: var(--shadow-overlay);
@@ -19,7 +19,7 @@
 
   .command-palette__header {
     align-items: center;
-    background: var(--color-surface-muted);
+    background: var(--color-surface-base);
     border-bottom: 1px solid var(--color-border-subtle);
     display: flex;
     gap: 12px;
@@ -30,14 +30,14 @@
 
   .command-palette__title {
     color: var(--color-text-primary);
-    font-size: 1.8rem;
-    font-weight: 600;
-    line-height: 1.4;
+    font-size: var(--font-size-title);
+    font-weight: var(--font-weight-title);
+    line-height: var(--line-height-title);
     margin: 0;
   }
 
   .command-palette__close-button {
-    background: var(--color-transparent);
+    background: transparent;
     border: 0;
     border-radius: 8px;
     color: var(--color-text-secondary);

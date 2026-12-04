@@ -5,7 +5,7 @@
     color: var(--color-text-secondary);
     display: flex;
     gap: 12px;
-    height: 58px;
+    min-height: 58px;
     padding: 0 12px 0 18px;
   }
 
@@ -19,24 +19,23 @@
   }
 
   .search-bar__input {
-    background: var(--color-surface-raised);
+    background: transparent;
     border: 0;
     color: var(--color-text-primary);
     flex: 1;
-    font-size: 1.6rem;
+    font-size: var(--font-size-interactive);
     min-width: 0;
-    outline: 0;
   }
 
   .search-bar__input::placeholder {
-    color: var(--color-text-soft);
+    color: var(--color-text-secondary);
   }
 
   .search-bar__clear-button {
-    background: var(--color-transparent);
+    background: transparent;
     border: 0;
     border-radius: 8px;
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
     display: grid;
     flex-shrink: 0;
     height: 34px;

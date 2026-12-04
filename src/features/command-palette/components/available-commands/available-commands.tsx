@@ -1,4 +1,4 @@
-import { useAvailableCommands } from './use-available-commands';
+import { useAvailableCommands } from './hooks/use-available-commands';
 import styles from './available-commands.module.css';
 
 type AvailableCommandsProps = {
@@ -7,7 +7,7 @@ type AvailableCommandsProps = {
 };
 
 export function AvailableCommands({ listboxId, tabIndex }: AvailableCommandsProps) {
-  const { actions, derived, state } = useAvailableCommands();
+  const { actions, derived, listRef, state } = useAvailableCommands();
   const { activeIndex } = state;
   const { filteredCommands, groupedCommands } = derived;
   let commandIndex = -1;
@@ -45,7 +45,7 @@ export function AvailableCommands({ listboxId, tabIndex }: AvailableCommandsProp
             id={`${listboxId}-${command.id}`}
             key={command.id}
             onClick={handlers.onClick}
-            onMouseEnter={handlers.onMouseEnter}
+            onMouseMove={handlers.onMouseMove}
             role="option"
             tabIndex={-1}
             type="button"
@@ -65,6 +65,7 @@ export function AvailableCommands({ listboxId, tabIndex }: AvailableCommandsProp
       aria-label="Available commands"
       className={styles['available-commands']}
       id={listboxId}
+      ref={listRef}
       role="listbox"
       tabIndex={tabIndex}
     >

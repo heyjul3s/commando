@@ -2,7 +2,7 @@
 
 - **Created:** 2026-12-04
 - **Updated:** 2026-12-04
-- **Status:** Draft
+- **Status:** In-Progress
 
 ## Objective
 
@@ -64,9 +64,9 @@ Work through these stages in order. Run each stage's checks and record the resul
 
 ### Stage 3 — Migrate tokens and root sizing
 
-- [ ] Map existing consumers to roles by intended use, including the sidebar's resting surface and the palette's active command indicator. Update the app, Storybook fixture styles, and live token samples as applicable.
-- [ ] Restore the root to `100%` and migrate legacy `rem` values in the same change. Account for the BrowserUX body size, use approved typography sizes where roles are defined, and preserve intended sizing elsewhere.
-- [ ] Verify computed sizes in the app and Storybook with default and enlarged browser font preferences. Review narrow layouts, native controls, focus, and active-option visibility and styling in both themes.
+- [x] Map existing consumers to roles by intended use, including the sidebar's resting surface and the palette's active command indicator. Update the app, Storybook fixture styles, and live token samples as applicable.
+- [x] Restore the root to `100%` and migrate legacy `rem` values in the same change. Account for the BrowserUX body size, use approved typography sizes where roles are defined, and preserve intended sizing elsewhere.
+- [x] Verify computed sizes in the app and Storybook with default and enlarged browser font preferences. Review narrow layouts, native controls, focus, and active-option visibility and styling in both themes.
 
 ### Stage 4 — Align Storybook and documentation
 
@@ -110,6 +110,10 @@ The sidebar's background and active marker were migrated ahead of the rest of St
 The workspace panel colours were also migrated during the light-mode review. Both panels use the raised surface, the workspace and static history rows use the base surface, and the last-selected icon uses the selected surface and text pair. The history labels and clear control use semantic text colours. Stylelint and the app build passed. Chromium verified the panels, history row, and icon backgrounds in both app themes.
 
 The maintainer then chose the page's base surface for both workspace panels and the sidebar brand mark's colour pair for the Last selected icon tile. These treatments use shared theme tokens in both modes.
+
+Stage 3 restored the root to `100%`, mapped the BrowserUX body size to the body typography token, and converted legacy sizing alongside the role migration. The 760px breakpoint and the maintainer's workspace panel and icon treatments were retained. Existing overlay and shadow values remain while their replacements are deferred. The palette uses a floating surface. A distinct outline identifies the active option, and the list scrolls it into view when keyboard navigation wraps. Tracking mouse movement instead of entry prevents a stationary pointer from changing the active option when the list scrolls.
+
+Stage 3 verification passed for both production builds, TypeScript, Stylelint, Oxlint, and all 87 jsdom tests. Chromium confirmed the app and Storybook root, body, native select sizing, and theme scheme at 16px and 20px browser font defaults in both themes. The 20px checks used a 360 × 440 viewport and verified absence of horizontal overflow. The app checks also confirmed visible focus and active-option visibility during keyboard wraparound. The hover and wraparound Playwright cases passed in Chromium, Firefox, and WebKit. Full Storybook browser tests, the full end-to-end suite, and human visual review remain for the later stages.
 
 ## Completion summary
 

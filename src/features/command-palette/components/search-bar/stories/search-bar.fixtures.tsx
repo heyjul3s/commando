@@ -100,14 +100,14 @@ function StoreStatus() {
     <aside
       aria-label="Story fixture state"
       style={{
-        background: 'var(--color-surface-muted)',
+        background: 'var(--color-surface-base)',
         border: '1px dashed var(--color-border-strong)',
         borderRadius: 8,
         color: 'var(--color-text-secondary)',
         fontSize: '16px',
         lineHeight: 1.5,
-        marginTop: '1rem',
-        padding: '1rem',
+        marginTop: '0.625rem',
+        padding: '0.625rem',
       }}
     >
       <strong style={{ fontSize: '18px' }}>Story fixture state</strong>
@@ -136,7 +136,7 @@ function ExternalQueryControl() {
   const hintId = useId();
 
   return (
-    <div style={{ marginTop: '1rem' }}>
+    <div style={{ marginTop: '0.625rem' }}>
       <button
         aria-describedby={hintId}
         onClick={() => palette.getState().actions.setQuery(externalQuery)}
@@ -149,7 +149,7 @@ function ExternalQueryControl() {
           font: 'inherit',
           fontSize: '16px',
           fontWeight: 600,
-          padding: '0.5rem 0.75rem',
+          padding: '0.3125rem 0.46875rem',
         }}
         type="button"
       >
@@ -158,10 +158,10 @@ function ExternalQueryControl() {
       <p
         id={hintId}
         style={{
-          color: 'var(--color-text-muted)',
+          color: 'var(--color-text-secondary)',
           fontSize: '14px',
           lineHeight: 1.5,
-          margin: '0.5rem 0 0',
+          margin: '0.3125rem 0 0',
         }}
       >
         This test button changes the shared store query to “{externalQuery}” without typing in the
@@ -241,7 +241,7 @@ export function withSearchBarSurface(Story: PartialStoryFn<ReactRenderer>) {
         border: '1px solid var(--color-border-subtle)',
         borderRadius: 8,
         overflow: 'hidden',
-        padding: '1rem',
+        padding: '0.625rem',
       }}
     >
       <Story args={{ listboxId }} />

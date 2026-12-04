@@ -1,9 +1,10 @@
 import { useCallback, useMemo } from 'react';
-import { COMMANDS } from '../../../../shared/constants';
-import { useCommandPaletteStore } from '../../store';
-import { useWorkspacePreviewStore } from '../../../workspace-preview/store';
-import { getAvailableCommands } from '../../utils';
-import type { Command } from '../../../../shared/constants';
+import { COMMANDS } from '../../../../../shared/constants';
+import { useCommandPaletteStore } from '../../../store';
+import { useWorkspacePreviewStore } from '../../../../workspace-preview/store';
+import { getAvailableCommands } from '../../../utils';
+import { useScrollActiveCommandIntoView } from './use-scroll-active-command-into-view';
+import type { Command } from '../../../../../shared/constants';
 
 export function useAvailableCommands() {
   const palette = useCommandPaletteStore();
@@ -16,6 +17,7 @@ export function useAvailableCommands() {
   const { setSelectedCommand } = workspace.use.actions();
 
   const derived = useMemo(() => getAvailableCommands(COMMANDS, query), [query]);
+  const listRef = useScrollActiveCommandIntoView(activeIndex, query);
 
   const selectCommand = useCallback(
     (command: Command) => {
@@ -26,20 +28,24 @@ export function useAvailableCommands() {
   );
 
   const getCommandHandlers = (command: Command, index: number) => {
-    const handleMouseEnter = () => {
-      setActiveIndex(index);
+    // Scrolling can trigger mouseenter under a stationary pointer.
+    const handleMouseMove = () => {
+      if (index !== activeIndex) {
+        setActiveIndex(index);
+      }
     };
 
     const handleClick = () => {
       selectCommand(command);
     };
 
-    return { onClick: handleClick, onMouseEnter: handleMouseEnter };
+    return { onClick: handleClick, onMouseMove: handleMouseMove };
   };
 
   return {
     actions: { getCommandHandlers },
     derived,
+    listRef,
     state: { activeIndex },
   };
 }

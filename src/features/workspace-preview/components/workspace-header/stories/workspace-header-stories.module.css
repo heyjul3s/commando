@@ -8,14 +8,14 @@
   }
 
   .fixture__surface {
-    background: var(--color-surface-muted);
+    background: var(--color-surface-base);
     border: 1px solid var(--color-border-subtle);
     border-radius: 8px;
     padding: 24px;
   }
 
   .fixture__panel {
-    background: var(--color-surface-muted);
+    background: var(--color-surface-base);
     border: 1px dashed var(--color-border-strong);
     border-radius: 8px;
     color: var(--color-text-secondary);

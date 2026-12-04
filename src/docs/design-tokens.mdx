@@ -115,7 +115,7 @@ remain accurate when the Storybook preview theme changes.
     style={{
       padding: 20,
       borderRadius: 8,
-      background: 'var(--color-background)',
+      background: 'var(--color-surface-base)',
       color: 'var(--color-text-primary)',
     }}
   >
@@ -131,7 +131,7 @@ remain accurate when the Storybook preview theme changes.
       <p style={{ color: 'var(--color-text-primary)', marginTop: 0 }}>
         Raised surface and primary text
       </p>
-      <p style={{ color: 'var(--color-text-muted)' }}>Supporting text</p>
+      <p style={{ color: 'var(--color-text-secondary)' }}>Supporting text</p>
       <div
         style={{
           padding: 12,
@@ -150,7 +150,7 @@ remain accurate when the Storybook preview theme changes.
     style={{
       padding: 20,
       borderRadius: 8,
-      background: 'var(--color-background)',
+      background: 'var(--color-surface-base)',
       color: 'var(--color-text-primary)',
     }}
   >
@@ -166,7 +166,7 @@ remain accurate when the Storybook preview theme changes.
       <p style={{ color: 'var(--color-text-primary)', marginTop: 0 }}>
         Raised surface and primary text
       </p>
-      <p style={{ color: 'var(--color-text-muted)' }}>Supporting text</p>
+      <p style={{ color: 'var(--color-text-secondary)' }}>Supporting text</p>
       <div
         style={{
           padding: 12,
@@ -187,7 +187,7 @@ remain accurate when the Storybook preview theme changes.
 <div
   data-theme="dark"
   style={{
-    background: 'var(--color-surface-raised)',
+    background: 'var(--color-surface-floating)',
     color: 'var(--color-text-primary)',
   }}
 >
@@ -199,7 +199,7 @@ The attribute changes inherited token values. The explicit background supplies
 an actual surface. `color-scheme` helps native controls render appropriately;
 it does not paint the component's container.
 
-In the application, the command palette supplies `--color-surface-raised` around
+In the application, the command palette supplies `--color-surface-floating` around
 the list. A standalone list story should reproduce that surface. Storybook's
 manager theme changes its surrounding interface, not these application tokens.
 

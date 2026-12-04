@@ -1,7 +1,7 @@
 @layer components {
   .workspace-preview {
     background: var(--color-surface-base);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 8px;
     box-shadow: var(--shadow-lg);
     display: grid;
@@ -62,7 +62,7 @@
 
   .workspace-preview__panel-label {
     color: var(--color-text-secondary);
-    font-size: 1.2rem;
+    font-size: var(--font-size-supporting);
     font-weight: 700;
     letter-spacing: 0;
     margin: 0;
@@ -71,17 +71,17 @@
 
   .workspace-preview__primary-panel h2 {
     color: var(--color-text-primary);
-    font-size: clamp(1.8rem, 4vw, 3.25rem);
+    font-size: var(--font-size-heading);
     letter-spacing: 0;
-    line-height: 1;
+    line-height: var(--line-height-heading);
     margin: 14px 0 0;
     max-width: 520px;
   }
 
   .workspace-preview__primary-panel p:last-child {
     color: var(--color-text-secondary);
-    font-size: 1.4rem;
-    line-height: 1.6;
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
     margin: 16px 0 0;
     max-width: 520px;
   }
