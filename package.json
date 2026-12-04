@@ -18,7 +18,7 @@
     "lint:es-fix": "oxlint ./src ./scripts --deny-warnings --fix",
     "lint:markup": "markuplint src/**/*.{html,jsx,tsx}",
     "lint:markup-fix": "markuplint src/**/*.{html,jsx,tsx} --fix",
-    "lint:prettier": "prettier --check src/**/*.{ts,tsx,js,jsx,json,css,md}",
+    "lint:prettier": "prettier --check \"src/**/*.{ts,tsx,js,jsx,json,css,md}\"",
     "lint:prettier-fix": "prettier --write src/**/*.{ts,tsx,js,jsx,json,css,md}",
     "lint:types": "tsc --noEmit",
     "test": "vitest --passWithNoTests",

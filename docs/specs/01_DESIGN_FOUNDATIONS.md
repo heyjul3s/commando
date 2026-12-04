@@ -76,17 +76,17 @@ Work through these stages in order. Run each stage's checks and record the resul
 
 ### Stage 5 — Clean up and verify for human review
 
-- [ ] Once consumers are migrated, remove superseded declarations and any temporary aliases. Check for unresolved custom property references.
-- [ ] Run the full checks in Verification against the resulting implementation. Record results and evidence against the acceptance criteria, including any checks that could not run.
+- [x] Once consumers are migrated, remove superseded declarations and any temporary aliases. Check for unresolved custom property references.
+- [x] Run the full checks in Verification against the resulting implementation. Record results and evidence against the acceptance criteria, including any checks that could not run.
 - [ ] Present the app and Storybook in both themes for the human maintainer review required by AC-06. Record the outcome, reconcile any outstanding criteria, and report final verification results.
 
 ## Acceptance criteria
 
-- [ ] **AC-01** The app and Storybook import the same layered entry point. Theme-independent primitives and theme mappings live in their specified files. Existing components use shared tokens for applicable visual roles.
-- [ ] **AC-02** At a browser default of 16px, the root computes to 16px in the app and Storybook preview, Manrope loads, and representative body and spacing tokens resolve to their documented reference sizes. With a larger browser font preference, those values scale and content remains usable at narrow widths.
-- [ ] **AC-03** Light, Dark and System work through first render, reload, OS preference changes, and unavailable storage. Computed `color-scheme` matches the resolved theme. Storybook theme controls leave the app preference untouched, and explicit story overrides stay scoped.
-- [ ] **AC-04** Text, meaningful control boundaries, focus indicators and interaction states satisfy applicable WCAG 2.2 AA contrast requirements against their actual rendered surfaces. Normal text achieves at least 4.5:1, large text at least 3:1, and applicable non-text visual information at least 3:1. The active command is identifiable without relying on hue alone. Theme-specific examples in Storybook reflect the actual CSS mappings.
-- [ ] **AC-05** Existing component, interaction and theme checks pass. Lint, type checks, and both production builds pass.
+- [x] **AC-01** The app and Storybook import the same layered entry point. Theme-independent primitives and theme mappings live in their specified files. Existing components use shared tokens for applicable visual roles.
+- [x] **AC-02** At a browser default of 16px, the root computes to 16px in the app and Storybook preview, Manrope loads, and representative body and spacing tokens resolve to their documented reference sizes. With a larger browser font preference, those values scale and content remains usable at narrow widths.
+- [x] **AC-03** Light, Dark and System work through first render, reload, OS preference changes, and unavailable storage. Computed `color-scheme` matches the resolved theme. Storybook theme controls leave the app preference untouched, and explicit story overrides stay scoped.
+- [x] **AC-04** Text, meaningful control boundaries, focus indicators and interaction states satisfy applicable WCAG 2.2 AA contrast requirements against their actual rendered surfaces. Normal text achieves at least 4.5:1, large text at least 3:1, and applicable non-text visual information at least 3:1. The active command is identifiable without relying on hue alone. Theme-specific examples in Storybook reflect the actual CSS mappings.
+- [x] **AC-05** Existing component, interaction and theme checks pass. Lint, type checks, and both production builds pass.
 - [ ] **AC-06** The migrated application and Storybook have been reviewed by the human maintainer in both themes, with no unintended visual or functional regressions. Visual refinements beyond foundation migration are deferred to subsequent specifications.
 
 ## Verification
@@ -119,13 +119,19 @@ Stage 4 removed the sidebar fixture's default light override and retained its sc
 
 Both production builds, TypeScript, Oxlint, Prettier, and all 60 Storybook browser tests passed. The palette keyboard-selection story emitted React `act()` warnings while passing. A separate Chromium check of the built Storybook manager verified toolbar switching for the sidebar and composed workspace, isolation of the sidebar Dark example, the standalone Dark header, and computed values in both token samples. Storybook shared an origin with the app during the check, and the app's saved System preference survived toolbar changes and reload.
 
+Stage 5 removed 15 superseded token names and mapped inverse icon text to existing Ivory and Jade primitives. The existing scrim and shadow values remain pending elevation refinement. A source scan resolved all 59 distinct custom-property references against Commando and BrowserUX declarations.
+
+The full lint command initially failed because the shell expanded the Prettier extension list into separate globs, including extensions with no matches. Passing a single quoted glob to Prettier fixed the check. The configured Markuplint step reported one file checked. Both production builds passed, as did all 151 Vitest tests and all 42 Playwright tests across Chromium, Firefox, and WebKit. The passing Storybook keyboard-selection test still reports React `act()` warnings.
+
+Final Chromium checks confirmed Manrope, body and native select sizes, the 24px reference spacing token, and the resolved colour scheme in the app and Storybook at 16px and 20px browser defaults. The narrow app and story canvases had no horizontal overflow. Light, Dark, System, and blocked-storage fallback were verified before React mounted. Storybook's scoped override and preference checks from Stage 4 were supplemented by a same-origin preference check against the final builds. Representative text contrast ranged from 4.91:1 to 14.66:1 and the measured control boundaries, focus rings, and selection indicators exceeded 3:1 on their adjacent surfaces. Chromium retained the search focus and selection outlines in forced colours. Existing transitions were outside the Stage 5 changes.
+
 ## Completion summary
 
-- **Outcome:** Pending implementation.
-- **Verification results:** Pending implementation.
-- **Outstanding issues:** Pending implementation review.
-- **Deferred work:** See out-of-scope items above.
-- **Related commits or pull requests:** Pending implementation.
+- **Outcome:** Foundation implementation and engineering verification complete. App, palette, and Storybook screenshots in both themes were prepared for maintainer review.
+- **Verification results:** AC-01 through AC-05 addressed. Lint, both production builds, 151 Vitest tests, and 42 Playwright tests passed. See Stage 5 notes for the browser checks and warnings.
+- **Outstanding issues:** AC-06 remains open until the maintainer reviews the app and Storybook in both themes.
+- **Deferred work:** Storybook readability and legibility improvements, further visual refinement, and the out-of-scope items above.
+- **Related commits or pull requests:** `ec092a5` (Stage 2), `6c1449e` (Stage 3), and `c91f4a2` (Stage 4). Stage 5 changes are in the working tree.
 
 - **Authored by:** Codex
 - **Reviewed by:** Human, ChatGPT

@@ -8,6 +8,7 @@
     --color-surface-selected: var(--color-lime-300);
     --color-text-primary: var(--color-jade-800);
     --color-text-secondary: var(--color-jade-500);
+    --color-text-inverse: var(--color-ivory-100);
     --color-text-selected: var(--color-jade-800);
     --color-accent-primary: var(--color-lime-800);
     --color-accent-secondary: var(--color-coral-700);
@@ -37,24 +38,8 @@
     --font-weight-supplementary: var(--font-weight-500);
     --line-height-supplementary: 1.5;
 
-    /* Existing roles retained during consumer migration, including elevation shadows. */
-    --brand-primary: lch(49.5% 88 48.25deg);
-    --brand-primary-muted: lch(82% 34 48.25deg);
-    --brand-primary-strong: lch(44% 80 48.25deg);
-    --color-accent: var(--brand-primary);
-    --color-accent-muted: var(--brand-primary-muted);
-    --color-background: lch(92.7% 2.1 152.2deg);
-    --color-border: lch(84% 4.5 163.3deg);
-    --color-border-weak: lch(91.6% 2.4 158.5deg);
-    --color-icon-muted: lch(39.3% 8 160.7deg);
+    /* Existing scrim and shadow values retained pending elevation refinement. */
     --color-overlay: lch(11.2% 5.8 159deg / 34%);
-    --color-surface: lch(100% 0 158.2deg);
-    --color-surface-muted: lch(97.5% 1.1 129deg);
-    --color-surface-soft: lch(96% 1.3 144.4deg);
-    --color-text-inverse: lch(98.2% 2.3 158.5deg);
-    --color-text-muted: lch(43.9% 7.1 162.6deg);
-    --color-text-soft: lch(43.9% 7.1 162.6deg);
-    --color-transparent: transparent;
     --shadow-lg: 0 24px 80px lch(11.2% 5.8 159deg / 16%);
     --shadow-overlay: 0 24px 90px lch(8% 5 159deg / 28%);
     --shadow-xs: 0 1px 0 lch(11.2% 5.8 159deg / 6%);
