@@ -1,18 +1,18 @@
 @layer tokens {
   [data-theme='dark'] {
-    --color-surface-base: var(--color-jade-800);
-    --color-surface-raised: var(--color-jade-700);
-    --color-surface-floating: var(--color-jade-600);
-    --color-surface-hover: var(--color-jade-600);
-    --color-surface-selected: var(--color-lime-300);
-    --color-text-primary: var(--color-white);
-    --color-text-secondary: var(--color-jade-200);
-    --color-text-inverse: var(--color-jade-800);
-    --color-text-selected: var(--color-jade-800);
-    --color-accent-primary: var(--color-lime-300);
-    --color-accent-secondary: var(--color-coral-300);
-    --color-border-subtle: var(--color-jade-500);
-    --color-border-strong: var(--color-jade-200);
+    --color-surface-base: var(--color-neutral-950);
+    --color-surface-raised: var(--color-neutral-900);
+    --color-surface-floating: var(--color-neutral-850);
+    --color-surface-hover: var(--color-neutral-750);
+    --color-surface-selected: var(--color-neutral-800);
+    --color-text-primary: var(--color-neutral-200);
+    --color-text-secondary: var(--color-neutral-400);
+    --color-text-inverse: var(--color-neutral-950);
+    --color-text-selected: var(--color-neutral-200);
+    --color-accent-primary: var(--color-orange-500);
+    --color-accent-secondary: var(--color-orange-300);
+    --color-border-subtle: var(--color-neutral-700);
+    --color-border-strong: var(--color-neutral-450);
 
     /* Existing scrim and shadow values retained pending elevation refinement. */
     --color-overlay: lch(4% 3 159deg / 62%);

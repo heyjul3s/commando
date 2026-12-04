@@ -6,7 +6,7 @@
 
 ## Objective
 
-Establish the shared CSS foundations for Commando's Organic Machine design direction. Apply the foundations to the existing component inventory so the app and Storybook use the same tokens, theme mappings and base styles. Preserve existing interactions and theme behaviour through the migration.
+Establish the shared CSS foundations for Commando. Apply the foundations to the existing component inventory so the app and Storybook use the same tokens, theme mappings and base styles. Preserve existing interactions and theme behaviour through the migration.
 
 ## References
 
@@ -16,6 +16,7 @@ Establish the shared CSS foundations for Commando's Organic Machine design direc
 - [UDR-0005 — Typography](../decisions/05_DESIGN_TYPE_SYSTEM.md), [UDR-0006 — Spacing](../decisions/06_DESIGN_SPACING_SYSTEM.md), and [UDR-0007 — Radius](../decisions/07_DESIGN_RADIUS_SYSTEM.md)
 - [UDR-0008 — Elevation](../decisions/08_DESIGN_ELEVATION_SYSTEM.md) and [UDR-0009 — Motion](../decisions/09_DESIGN_MOTION_SYSTEM.md)
 - [UDR-0010 — Token naming](../decisions/10-DESIGN_TOKEN_NAMING.md), [UDR-0011 — Stylesheet architecture](../decisions/11_DESIGN_STYLESHEET_ARCHITECTURE.md), and [UDR-0012 — Theme integration](../decisions/12_DESIGN_THEME_INTEGRATION.md)
+- [UDR-0013 — Original palette integration](../decisions/13_DESIGN_ORIGINAL_PALETTE_INTEGRATION.md)
 
 ## Scope
 
@@ -34,7 +35,7 @@ Establish the shared CSS foundations for Commando's Organic Machine design direc
 ## Requirements
 
 - **REQ-01** Use native CSS custom properties with theme-independent primitives, semantic roles and optional locally scoped component tokens. Follow UDR-0010 naming. Prefer a semantic token where a role exists. Direct primitive use and local layout values remain available under UDR-0001.
-- **REQ-02** Establish the six foundational categories using the accepted values and deferrals. Map the working Jade, Ivory, Lime and Coral palette to light and dark semantic roles. Use tonal layering and functional borders for elevation. Provide a distinguishable selection indicator wherever lime alone would carry the state.
+- **REQ-02** Establish the six foundational categories using the accepted values and deferrals. Map the original Commando neutrals and orange accents to the light and dark semantic roles. Use tonal layering and functional borders for elevation. Provide a selection indicator that does not rely on colour alone.
 - **REQ-03** Apply the agreed relative typography and spacing scales and unitless line heights. Restore the root font size to `100%` and migrate existing `rem` declarations that depend on BrowserUX's `62.5%` root in the same change. Use the approved sizes where roles are defined and preserve intended sizing elsewhere. Self-host Manrope as a variable WOFF2 and retain the applicable font licence and copyright notices within the repository.
 - **REQ-04** Keep `src/styles.css` as the shared entry point. Separate primitives, default semantic mappings, theme overrides and base styles into `src/styles/`. Use `@layer reset, tokens, base, components` in that order. Retain BrowserUX in the reset layer and integrate the colocated CSS Modules without changing React composition.
 - **REQ-05** Preserve Light, Dark and System preferences, the System default, persistence, live OS updates in System mode, pre-render resolution and fallback when storage is unavailable. Synchronise `color-scheme` with the resolved theme and preserve explicit nested theme scopes. Storybook must load the same foundations with independent theme controls and isolated story overrides.
@@ -124,6 +125,10 @@ Stage 5 removed 15 superseded token names and mapped inverse icon text to existi
 The full lint command initially failed because the shell expanded the Prettier extension list into separate globs, including extensions with no matches. Passing a single quoted glob to Prettier fixed the check. The configured Markuplint step reported one file checked. Both production builds passed, as did all 151 Vitest tests and all 42 Playwright tests across Chromium, Firefox, and WebKit. The passing Storybook keyboard-selection test still reports React `act()` warnings.
 
 Final Chromium checks confirmed Manrope, body and native select sizes, the 24px reference spacing token, and the resolved colour scheme in the app and Storybook at 16px and 20px browser defaults. The narrow app and story canvases had no horizontal overflow. Light, Dark, System, and blocked-storage fallback were verified before React mounted. Storybook's scoped override and preference checks from Stage 4 were supplemented by a same-origin preference check against the final builds. Representative text contrast ranged from 4.91:1 to 14.66:1 and the measured control boundaries, focus rings, and selection indicators exceeded 3:1 on their adjacent surfaces. Chromium retained the search focus and selection outlines in forced colours. Existing transitions were outside the Stage 5 changes.
+
+Following maintainer feedback, UDR-0013 restores the pre-migration LCH neutrals and orange accents through the existing primitive and semantic tokens. The palette's selected row uses a neutral fill with the existing inset outline. Functional border colours use stronger neutrals from the original palette. Component role assignments, geometry, typography, and interaction code were preserved.
+
+The follow-up verification passed lint, both builds, all 151 Vitest tests, and all 42 Playwright tests. All 64 custom-property references resolve. Chromium verified theme persistence and first render, forced-colours outlines, and representative contrast in both themes. The lowest measured text pairing was 5.51:1 and the lowest measured functional boundary or focus pairing was 4.57:1. Fresh screenshots of the app workspace, open palette and Storybook workspace are ready for human review.
 
 ## Completion summary
 

@@ -1,19 +1,19 @@
 @layer tokens {
   :root,
   [data-theme='light'] {
-    --color-surface-base: var(--color-jade-100);
-    --color-surface-raised: var(--color-ivory-200);
-    --color-surface-floating: var(--color-ivory-100);
-    --color-surface-hover: var(--color-ivory-400);
-    --color-surface-selected: var(--color-lime-300);
-    --color-text-primary: var(--color-jade-800);
-    --color-text-secondary: var(--color-jade-500);
-    --color-text-inverse: var(--color-ivory-100);
-    --color-text-selected: var(--color-jade-800);
-    --color-accent-primary: var(--color-lime-800);
-    --color-accent-secondary: var(--color-coral-700);
-    --color-border-subtle: var(--color-ivory-500);
-    --color-border-strong: var(--color-jade-500);
+    --color-surface-base: var(--color-neutral-300);
+    --color-surface-raised: var(--color-neutral-50);
+    --color-surface-floating: var(--color-neutral-100);
+    --color-surface-hover: var(--color-neutral-250);
+    --color-surface-selected: var(--color-neutral-200);
+    --color-text-primary: var(--color-neutral-950);
+    --color-text-secondary: var(--color-neutral-600);
+    --color-text-inverse: var(--color-neutral-150);
+    --color-text-selected: var(--color-neutral-950);
+    --color-accent-primary: var(--color-orange-700);
+    --color-accent-secondary: var(--color-orange-800);
+    --color-border-subtle: var(--color-neutral-400);
+    --color-border-strong: var(--color-neutral-550);
 
     /* Typography */
     --font-size-display: var(--font-size-34);

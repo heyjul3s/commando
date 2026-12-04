@@ -1,30 +1,26 @@
 @layer tokens {
   :root {
-    /* Colour */
-    --color-jade-100: #e8eeea;
-    --color-jade-200: #b8c9be;
-    --color-jade-300: #829d8d;
-    --color-jade-500: #536b5d;
-    --color-jade-600: #385249;
-    --color-jade-700: #2b423b;
-    --color-jade-800: #192c28;
-    --color-jade-900: #101e1b;
-    --color-ivory-100: #fffcf5;
-    --color-ivory-200: #f5f0e4;
-    --color-ivory-300: #f2e8d5;
-    --color-ivory-400: #e5dac5;
-    --color-ivory-500: #c9bda7;
-    --color-lime-100: #e9ffad;
-    --color-lime-300: #cbf65b;
-    --color-lime-400: #a9d83d;
-    --color-lime-600: #64851e;
-    --color-lime-800: #405912;
-    --color-coral-100: #ffd6cb;
-    --color-coral-300: #ff8066;
-    --color-coral-500: #e15d45;
-    --color-coral-700: #b74330;
-    --color-coral-900: #823023;
-    --color-white: #fff;
+    /* Original Commando colours */
+    --color-neutral-50: lch(100% 0 158.2deg);
+    --color-neutral-100: lch(98.9% 0.6 144.4deg);
+    --color-neutral-150: lch(98.2% 2.3 158.5deg);
+    --color-neutral-200: lch(96% 1.3 144.4deg);
+    --color-neutral-250: lch(95.3% 3 155.5deg);
+    --color-neutral-300: lch(92.7% 2.1 152.2deg);
+    --color-neutral-400: lch(84% 4.5 163.3deg);
+    --color-neutral-450: lch(76% 5 162.6deg);
+    --color-neutral-550: lch(43.9% 7.1 162.6deg);
+    --color-neutral-600: lch(39.3% 8 160.7deg);
+    --color-neutral-700: lch(24% 3 162deg);
+    --color-neutral-750: lch(23% 6 159deg);
+    --color-neutral-800: lch(22% 5 159deg);
+    --color-neutral-850: lch(18.5% 5.5 159deg);
+    --color-neutral-900: lch(16% 5 159deg);
+    --color-neutral-950: lch(11.2% 5.8 159deg);
+    --color-orange-300: lch(80% 38 48.25deg);
+    --color-orange-500: lch(67% 86 48.25deg);
+    --color-orange-700: lch(49.5% 88 48.25deg);
+    --color-orange-800: lch(44% 80 48.25deg);
 
     /* Typography */
     --font-family-manrope: manrope, system-ui, sans-serif;

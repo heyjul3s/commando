@@ -8,7 +8,7 @@ The app and Storybook import `src/styles.css` as their shared entry point.
 The foundation files under `src/styles/` define three levels of use.
 
 - **Primitives** in `primitives.css` define theme-independent values such as
-  `--color-jade-800`, `--font-size-16`, and `--spacing-24`.
+  `--color-neutral-800`, `--font-size-16`, and `--spacing-24`.
 - **Semantic roles** in `semantic.css` express purpose, such as
   `--color-surface-base` and `--font-size-body`. `themes.css` remaps colour roles
   for dark mode while keeping their names stable.
@@ -22,15 +22,15 @@ The foundation files under `src/styles/` define three levels of use.
 | Surface            | `--color-surface-base`, `--color-surface-raised`, `--color-surface-floating` | Page and workspace, raised groups, and floating dialogs                                                                 |
 | Interaction        | `--color-surface-hover`, `--color-surface-selected`, `--color-text-selected` | Distinguish a hovered option from the current candidate. Pair the selected surface and text with a contrasting outline. |
 | Text               | `--color-text-primary`, `--color-text-secondary`                             | Main labels and supporting text                                                                                         |
-| Accent             | `--color-accent-primary`, `--color-accent-secondary`                         | Lime for primary emphasis, coral for secondary accents                                                                  |
+| Accent             | `--color-accent-primary`, `--color-accent-secondary`                         | Theme-specific orange for emphasis and secondary accents                                                                |
 | Border             | `--color-border-subtle`, `--color-border-strong`                             | Decorative separation and meaningful control boundaries                                                                 |
 | Typography         | `--font-size-body`, `--font-weight-title`, `--line-height-interactive`       | Assign an agreed type role to text or controls                                                                          |
 | Spacing and radius | `--spacing-16`, `--radius-8`                                                 | Use the primitive directly when it matches the intended value                                                           |
 | Motion             | `--duration-300`, `--duration-400`                                           | Functional motion durations. Choose timings in context and respect reduced motion.                                      |
 
-The colour primitives draw from Jade, Ivory, Lime, Coral, and white. Tonal
-layering supplies most of the visual depth. The existing palette scrim and
-shadow treatments remain while their replacements are deferred.
+The colour primitives use the original Commando neutrals and oranges. Tonal
+layering supplies most of the visual depth. The existing palette scrim and shadow
+treatments remain while their replacements are deferred.
 
 ## Live theme samples
 
