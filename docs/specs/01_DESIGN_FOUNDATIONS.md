@@ -1,0 +1,124 @@
+# SPEC-0001 — Design foundations
+
+- **Created:** 2026-12-04
+- **Updated:** 2026-12-04
+- **Status:** Draft
+
+## Objective
+
+Establish the shared CSS foundations for Commando's Organic Machine design direction. Apply the foundations to the existing component inventory so the app and Storybook use the same tokens, theme mappings and base styles. Preserve existing interactions and theme behaviour through the migration.
+
+## References
+
+- [Project definition](../PROJECT.md)
+- [UDR-0001 — Token architecture](../decisions/01_DESIGN_TOKEN_ARCHITECTURE.md) and [UDR-0002 — Token categories](../decisions/02_DESIGN_TOKEN_CATEGORIES.md)
+- [UDR-0003 — Visual direction](../decisions/03_DESIGN_VISUAL_DIRECTION.md) and [UDR-0004 — Colour system](../decisions/04_DESIGN_COLOUR_SYSTEM.md)
+- [UDR-0005 — Typography](../decisions/05_DESIGN_TYPE_SYSTEM.md), [UDR-0006 — Spacing](../decisions/06_DESIGN_SPACING_SYSTEM.md), and [UDR-0007 — Radius](../decisions/07_DESIGN_RADIUS_SYSTEM.md)
+- [UDR-0008 — Elevation](../decisions/08_DESIGN_ELEVATION_SYSTEM.md) and [UDR-0009 — Motion](../decisions/09_DESIGN_MOTION_SYSTEM.md)
+- [UDR-0010 — Token naming](../decisions/10-DESIGN_TOKEN_NAMING.md), [UDR-0011 — Stylesheet architecture](../decisions/11_DESIGN_STYLESHEET_ARCHITECTURE.md), and [UDR-0012 — Theme integration](../decisions/12_DESIGN_THEME_INTEGRATION.md)
+
+## Scope
+
+### In scope
+
+- The shared stylesheet entry point, cascade layers, token definitions, light and dark mappings, base styles and self-hosted Manrope.
+- Migration of existing component and Storybook styles where they consume foundation values, depend on the old root scale, or require cascade and theme integration.
+- Updating Storybook foundation and token documentation to reflect the shipped conventions and show live examples in both themes.
+
+### Out of scope
+
+- New components, themes, features, styling dependencies or token-generation tooling.
+- Component API or interaction redesign, extensive Storybook restructuring, and expressive motion experiments.
+- Comprehensive token scales, semantic spacing and radius scales, final shadow primitives, and exact easing curves or motion assignments beyond what the accepted records establish.
+
+## Requirements
+
+- **REQ-01** Use native CSS custom properties with theme-independent primitives, semantic roles and optional locally scoped component tokens. Follow UDR-0010 naming. Prefer a semantic token where a role exists. Direct primitive use and local layout values remain available under UDR-0001.
+- **REQ-02** Establish the six foundational categories using the accepted values and deferrals. Map the working Jade, Ivory, Lime and Coral palette to light and dark semantic roles. Use tonal layering and functional borders for elevation. Provide a distinguishable selection indicator wherever lime alone would carry the state.
+- **REQ-03** Apply the agreed relative typography and spacing scales and unitless line heights. Restore the root font size to `100%` and migrate existing `rem` declarations that depend on BrowserUX's `62.5%` root in the same change. Use the approved sizes where roles are defined and preserve intended sizing elsewhere. Self-host Manrope as a variable WOFF2 and retain the applicable font licence and copyright notices within the repository.
+- **REQ-04** Keep `src/styles.css` as the shared entry point. Separate primitives, default semantic mappings, theme overrides and base styles into `src/styles/`. Use `@layer reset, tokens, base, components` in that order. Retain BrowserUX in the reset layer and integrate the colocated CSS Modules without changing React composition.
+- **REQ-05** Preserve Light, Dark and System preferences, the System default, persistence, live OS updates in System mode, pre-render resolution and fallback when storage is unavailable. Synchronise `color-scheme` with the resolved theme and preserve explicit nested theme scopes. Storybook must load the same foundations with independent theme controls and isolated story overrides.
+- **REQ-06** Migrate applicable existing styles and document the resulting token roles and usage. Preserve keyboard behaviour and visible focus. Verify text and meaningful control boundaries against actual surfaces. Any motion introduced must respect reduced-motion preferences and preserve functionality.
+
+## Constraints
+
+- Retain the existing feature boundaries, component APIs, and accessible behaviour.
+- Keep the token inventory proportionate to actual use. Record significant deviations and obtain human approval where required by [AGENTS.md](../../AGENTS.md).
+- Consolidate duplicated theme resolution only if it materially improves maintainability and preserves pre-render behaviour.
+- Where foundation values remain undecided, retain compatible existing behaviour or defer implementation. Do not introduce speculative tokens solely to populate a foundation category.
+
+## Implementation tasks
+
+Work through these stages in order. Run each stage's checks and record the results before proceeding. Keep this checklist current and record significant findings, blockers, and approved deviations under Implementation notes. Resolve routine implementation details independently and seek human approval for material deviations from this specification or accepted decision records. Stop once the acceptance criteria have been addressed and report the verification results and any remaining human review in the Completion summary.
+
+### Stage 1 — Inventory
+
+- [x] Inventory existing token consumers, theme overrides, and legacy `rem` values in app and Storybook styles.
+- [x] Verify the inventory against the source and installed BrowserUX stylesheet. Record the root migration dependency and fixture overrides.
+
+### Stage 2 — Establish the layered foundations
+
+- [x] Set up the shared stylesheet entry point, foundation files, and `reset, tokens, base, components` layer order. Place BrowserUX in the reset layer and integrate the CSS Modules into the components layer.
+- [x] Add the accepted primitives and semantic mappings. Retain compatible behaviour where values are deferred. Add the self-hosted Manrope variable WOFF2 and retain its licence and copyright notices.
+- [x] Verify that both the app and Storybook build and load the shared foundation, that declarations resolve in the intended layer order, and that Manrope loads.
+
+### Stage 3 — Migrate tokens and root sizing
+
+- [ ] Map existing consumers to roles by intended use, including the sidebar's resting surface and the palette's active command indicator. Update the app, Storybook fixture styles, and live token samples as applicable.
+- [ ] Restore the root to `100%` and migrate legacy `rem` values in the same change. Account for the BrowserUX body size, use approved typography sizes where roles are defined, and preserve intended sizing elsewhere.
+- [ ] Verify computed sizes in the app and Storybook with default and enlarged browser font preferences. Review narrow layouts, native controls, focus, and active-option visibility and styling in both themes.
+
+### Stage 4 — Align Storybook and documentation
+
+- [ ] Make ordinary stories follow the preview theme and scope explicit overrides to deliberate examples. Preserve the nested theme scopes in the token samples.
+- [ ] Update the foundation and token docs to reflect the implementation and confirm the live examples use the shipped CSS mappings.
+- [ ] Verify toolbar switching in the sidebar and composed stories, isolation of explicit theme overrides, and independence from the application's saved preference.
+
+### Stage 5 — Clean up and verify for human review
+
+- [ ] Once consumers are migrated, remove superseded declarations and any temporary aliases. Check for unresolved custom property references.
+- [ ] Run the full checks in Verification against the resulting implementation. Record results and evidence against the acceptance criteria, including any checks that could not run.
+- [ ] Present the app and Storybook in both themes for the human maintainer review required by AC-06. Record the outcome, reconcile any outstanding criteria, and report final verification results.
+
+## Acceptance criteria
+
+- [ ] **AC-01** The app and Storybook import the same layered entry point. Theme-independent primitives and theme mappings live in their specified files. Existing components use shared tokens for applicable visual roles.
+- [ ] **AC-02** At a browser default of 16px, the root computes to 16px in the app and Storybook preview, Manrope loads, and representative body and spacing tokens resolve to their documented reference sizes. With a larger browser font preference, those values scale and content remains usable at narrow widths.
+- [ ] **AC-03** Light, Dark and System work through first render, reload, OS preference changes, and unavailable storage. Computed `color-scheme` matches the resolved theme. Storybook theme controls leave the app preference untouched, and explicit story overrides stay scoped.
+- [ ] **AC-04** Text, meaningful control boundaries, focus indicators and interaction states satisfy applicable WCAG 2.2 AA contrast requirements against their actual rendered surfaces. Normal text achieves at least 4.5:1, large text at least 3:1, and applicable non-text visual information at least 3:1. The active command is identifiable without relying on hue alone. Theme-specific examples in Storybook reflect the actual CSS mappings.
+- [ ] **AC-05** Existing component, interaction and theme checks pass. Lint, type checks, and both production builds pass.
+- [ ] **AC-06** The migrated application and Storybook have been reviewed by the human maintainer in both themes, with no unintended visual or functional regressions. Visual refinements beyond foundation migration are deferred to subsequent specifications.
+
+## Verification
+
+- Run `pnpm lint`, `pnpm test --run`, `pnpm test:playwright`, `pnpm build`, and `pnpm build-storybook`. Use targeted browser assertions for migration regressions that the existing suite misses.
+- Inspect computed root size, loaded font, representative token values, nested theme scopes and `color-scheme` in the app and Storybook. Check initial rendering with saved preferences and storage unavailable.
+- Review the composed palette and workspace in both themes at default and enlarged browser font sizes and at a narrow viewport. Check rendered contrast, keyboard focus, active-option visibility, and state indicators in forced colours. Verify reduced-motion behaviour for any changed transitions.
+
+## Implementation notes
+
+The existing BrowserUX reset sets `html` to `62.5%`, so current `rem` values resolve against a 10px root with the usual 16px browser default. The accepted scales use a 16px reference root. Treat the root override and migration as one change to avoid unintended resizing.
+
+The source inventory found 26 `rem` literals on 23 lines, covering typography, fluid heading bounds, a recent-history gap, and search-story spacing. BrowserUX also sets the body size through `--bux-font-size: 1.6rem`, which would resolve to 25.6px after the root change unless the new base styles or token mapping supersede it. In Storybook, the sidebar fixture currently defaults its wrapper to light, the header Dark story uses a preview global, and the token samples use explicit nested scopes. These findings were verified by source inspection.
+
+Stage 2 verification passed for the TypeScript check, production app and Storybook builds, Stylelint, Oxlint on the entry points, and Prettier on the changed stylesheets and entry points. A Chromium check against both production outputs confirmed that the cascade order precedes component rules, BrowserUX is nested in the reset layer, the base surface token resolves, and the local Manrope Latin variable font loads. Moving the shared CSS import ahead of component imports was necessary to establish the layer order in the bundled app. The root still computes to 10px at the browser default. Its migration and the remaining legacy token consumers are Stage 3 work. Full test suites and manual two-theme verification are scheduled in the later stages.
+
+The light-mode review surfaced BrowserUX defaults painting the page grey, supplying an orange focus ring, and filling stroke-only Lucide icons. The base layer now maps the page and focus colours to the theme and preserves explicit Lucide fills of `none`. BrowserUX retains control of forced-colours focus. Both builds, CSS lint and format checks, and Chromium checks of the light-mode background, focus token, and icon fill passed in the app and Storybook. The sidebar's temporary hover-surface and accent usages remain part of Stage 3.
+
+The sidebar's background and active marker were migrated ahead of the rest of Stage 3 in response to the light-mode review. The sidebar uses the base surface and the marker uses the primary accent. Stylelint and the app build passed, and Chromium confirmed the computed colours in both app themes.
+
+The workspace panel colours were also migrated during the light-mode review. Both panels use the raised surface, the workspace and static history rows use the base surface, and the last-selected icon uses the selected surface and text pair. The history labels and clear control use semantic text colours. Stylelint and the app build passed. Chromium verified the panels, history row, and icon backgrounds in both app themes.
+
+The maintainer then chose the page's base surface for both workspace panels and the sidebar brand mark's colour pair for the Last selected icon tile. These treatments use shared theme tokens in both modes.
+
+## Completion summary
+
+- **Outcome:** Pending implementation.
+- **Verification results:** Pending implementation.
+- **Outstanding issues:** Pending implementation review.
+- **Deferred work:** See out-of-scope items above.
+- **Related commits or pull requests:** Pending implementation.
+
+- **Authored by:** Codex
+- **Reviewed by:** Human, ChatGPT
+- **Approved by:** Approved
