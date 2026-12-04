@@ -1,8 +1,8 @@
 # SPEC-0004 — Demo app uplift
 
 - **Created:** 2026-12-04
-- **Updated:** 2026-12-04
-- **Status:** Draft
+- **Updated:** 2026-12-05
+- **Status:** In Progress
 
 ## Objective
 
@@ -57,7 +57,7 @@ A first-time visitor should be able to open the palette, find and choose a comma
 
 ### Stage 1 — Baseline and app direction
 
-- [ ] Review the demo with the refined components in both themes at wide and narrow widths. Walk through the first visit and command-selection flow. Agree on the app-level changes with the maintainer.
+- [x] Review the demo with the refined components in both themes at wide and narrow widths. Walk through the first visit and command-selection flow. Agree on the app-level changes with the maintainer.
 
 ### Stage 2 — Apply and verify the uplift
 
@@ -88,15 +88,34 @@ Use the post-refinement app as the baseline. The existing app shell composes the
 
 ### Stage 1 — Baseline and app direction
 
-- [ ] Review the demo with the refined components in both themes at wide and narrow widths.
-- [ ] Walk through the first-visit and command-selection experience.
-- [ ] Explore a small number of app-level visual directions, including composition, graphical treatments and motion where appropriate.
-- [ ] Review the alternatives with the maintainer and agree on the visual direction and implementation scope before proceeding.
+- [x] Review the demo with the refined components in both themes at wide and narrow widths.
+- [x] Walk through the first-visit and command-selection experience.
+- [x] Explore a small number of app-level visual directions, including composition, graphical treatments and motion where appropriate.
+- [x] Review the alternatives with the maintainer and agree on the visual direction and implementation scope before proceeding.
+
+The production app built successfully. Chromium verified Light and Dark at 1280px and 360px. In all four cases, the first-visit workspace had empty history and no horizontal page overflow. The trigger opened the palette, pointer selection updated Last selected and Recent commands, history survived reload, and shortcut opening followed by search and Enter updated the workspace and restored focus to the trigger.
+
+The trigger and shortcut are visible on first visit. The workspace starts with Open Dashboard under Last selected and empty history. The description identifies the demo but leaves the visitor to infer what choosing a command will do. The Last selected panel has substantial empty space above its content at both widths. These are visual and editorial findings from review, with the interaction flow passing the baseline checks.
+
+#### Directions for maintainer review
+
+1. **Workspace showcase (recommended).** Retain the header, sidebar and two-panel layout. Add a short instruction near the trigger explaining that selection updates the workspace and history. Give the Last selected panel’s upper area a quiet command-key motif using CSS and the existing theme tokens. Bring the selected command higher on narrow screens by reducing the panel’s decorative space. Start with a static treatment. If feedback needs more emphasis, review a brief highlight on selection that respects reduced motion.
+2. **Palette-first layout.** Give the trigger the main position beneath the title beside a short instruction. Bring Last selected and history closer to that entry point in a compact layout. Use tonal surfaces and a restrained accent detail for identity. This makes the first action more prominent and changes the established composition more substantially.
+
+The maintainer declined both mockups and chose to keep the existing layout and focus on detail polish. Stage 2 starts with first-visit guidance in the existing workspace copy.
+
+### Stage 2 — Detail polish
+
+The existing Last selected panel copy now tells visitors how to open the command menu and where their selection will appear.
+
+The production build and the changed file's formatting check passed. Chromium verified the guidance and the open, search, and select flow at 1280px and 360px in both themes, including 200% text at 360px. Selection updated Last selected and Recent commands, and the workspace had no page-wide horizontal overflow in the checked states.
+
+Clear recent commands previously used the same text colour when enabled and disabled. It now uses the secondary text token while disabled. The production build and Stylelint passed. Chromium verified that the control is muted and disabled with empty history, becomes enabled after selection, and returns to its disabled state after clearing with Enter. Last selected remained visible. These checks passed at 1280px and 360px in both themes.
 
 ## Completion summary
 
-- **Outcome:** Pending implementation.
-- **Verification results:** Pending implementation.
-- **Outstanding issues:** Pending baseline and maintainer review.
+- **Outcome:** Baseline and direction reviewed. The maintainer chose detail polish within the existing layout.
+- **Verification results:** Production build and Chromium baseline walkthrough passed. See Stage 1 for widths, themes and interactions covered.
+- **Outstanding issues:** Stage 2 polish is in progress and awaits review.
 - **Deferred work:** See out-of-scope items above.
 - **Related commits or pull requests:** Pending implementation.
