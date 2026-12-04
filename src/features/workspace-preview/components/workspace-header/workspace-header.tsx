@@ -13,28 +13,30 @@ export function WorkspaceHeader() {
         <h1>Commando</h1>
       </div>
 
-      <button
-        className={styles['workspace-header__trigger-button']}
-        onClick={actions.onOpenCommandPalette}
-        type="button"
-      >
-        <Search aria-hidden="true" size={17} />
-        <span>Open command menu</span>
-        <kbd>⌘K</kbd>
-      </button>
+      <div className={styles['workspace-header__controls']}>
+        <button
+          className={styles['workspace-header__trigger-button']}
+          onClick={actions.onOpenCommandPalette}
+          type="button"
+        >
+          <Search aria-hidden="true" size={17} />
+          <span>Open command menu</span>
+          <kbd>⌘K</kbd>
+        </button>
 
-      <label className={styles['workspace-header__theme']}>
-        Theme
-        <span className={styles['workspace-header__theme-control']}>
-          <select onChange={actions.onThemeChange} value={state.themePreference}>
-            <option value={THEME.System}>System</option>
-            <option value={THEME.Light}>Light</option>
-            <option value={THEME.Dark}>Dark</option>
-          </select>
+        <label className={styles['workspace-header__theme']}>
+          Theme
+          <span className={styles['workspace-header__theme-control']}>
+            <select onChange={actions.onThemeChange} value={state.themePreference}>
+              <option value={THEME.System}>System</option>
+              <option value={THEME.Light}>Light</option>
+              <option value={THEME.Dark}>Dark</option>
+            </select>
 
-          <ChevronDown aria-hidden="true" size={16} />
-        </span>
-      </label>
+            <ChevronDown aria-hidden="true" size={16} />
+          </span>
+        </label>
+      </div>
     </header>
   );
 }

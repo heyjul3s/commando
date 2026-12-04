@@ -11,7 +11,7 @@
   .command-palette {
     background: var(--color-surface-floating);
     border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
+    border-radius: var(--radius-8);
     box-shadow: var(--shadow-overlay);
     overflow: hidden;
     width: min(100%, 620px);
@@ -22,10 +22,10 @@
     background: var(--color-surface-base);
     border-bottom: 1px solid var(--color-border-subtle);
     display: flex;
-    gap: 12px;
+    gap: var(--spacing-12);
     justify-content: space-between;
     min-height: 56px;
-    padding: 0 12px 0 18px;
+    padding: 0 var(--spacing-16);
   }
 
   .command-palette__title {
@@ -39,9 +39,10 @@
   .command-palette__close-button {
     background: transparent;
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--radius-8);
     color: var(--color-text-secondary);
     display: grid;
+    flex-shrink: 0;
     height: 32px;
     padding: 0;
     place-items: center;
@@ -59,7 +60,7 @@
 
   @media (width <= 760px) {
     .command-palette__overlay {
-      padding-top: 18px;
+      padding: var(--spacing-16) var(--spacing-12) 0;
     }
   }
 }

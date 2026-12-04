@@ -23,6 +23,18 @@ test('switches theme and preserves the preference on reload', async ({ page }) =
   });
 });
 
+test('keeps both workspace header controls visible just above the narrow breakpoint', async ({
+  page,
+}) => {
+  const { openPaletteButton, themeSelect } = getThemeLocators(page);
+
+  for (const width of [761, 820]) {
+    await page.setViewportSize({ height: 850, width });
+    await expect(openPaletteButton).toBeInViewport({ ratio: 0.99 });
+    await expect(themeSelect).toBeInViewport({ ratio: 0.99 });
+  }
+});
+
 test('System follows changes to the operating system appearance', async ({ page }) => {
   const theme = getThemeLocators(page);
 

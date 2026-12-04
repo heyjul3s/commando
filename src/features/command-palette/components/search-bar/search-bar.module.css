@@ -4,9 +4,9 @@
     border-bottom: 1px solid var(--color-border-subtle);
     color: var(--color-text-secondary);
     display: flex;
-    gap: 12px;
+    gap: var(--spacing-12);
     min-height: 58px;
-    padding: 0 12px 0 18px;
+    padding: 0 var(--spacing-16);
   }
 
   .search-bar__icon,
@@ -31,17 +31,22 @@
     color: var(--color-text-secondary);
   }
 
+  .search-bar__input:focus-visible {
+    outline: 2px solid var(--color-accent-primary);
+    outline-offset: 2px;
+  }
+
   .search-bar__clear-button {
     background: transparent;
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--radius-8);
     color: var(--color-text-secondary);
     display: grid;
     flex-shrink: 0;
-    height: 34px;
-    padding: 0 8px;
+    height: 32px;
+    padding: 0;
     place-items: center;
-    white-space: nowrap;
+    width: 32px;
   }
 
   .search-bar__clear-button:hover {

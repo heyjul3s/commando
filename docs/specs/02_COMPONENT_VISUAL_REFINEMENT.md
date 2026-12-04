@@ -51,15 +51,17 @@ Refine the existing command palette and workspace components so they read as one
 ### Stage 1 — Baseline and visual direction
 
 - [x] Capture the assembled app and representative stories in both themes at wide and narrow viewports. Identify the highest-value changes.
-- [ ] Review the proposed treatments with the maintainer before Stage 2.
+- [x] Present the proposed treatments and obtain the maintainer's go-ahead for Stage 2.
 
 ### Stage 2 — Command palette
 
-- [ ] Refine the dialog, search row, and results as a composition. Review default, filtered, empty, hover, active, and focus states in both themes before proceeding.
+- [x] Refine the dialog, search row, and results as a composition. Verify default, filtered, empty, hover, active, and focus states in both themes.
+- [ ] Review the refined palette with the maintainer before the broader workspace pass.
 
 ### Stage 3 — Workspace
 
-- [ ] Refine the assembled header, sidebar, selected command, and history panels. Review empty and populated history, long labels, and the narrow layout in both themes before proceeding.
+- [x] Fix the verified header clipping above the 760px breakpoint and add a regression test. Addressed alongside Stage 2 at the maintainer's request.
+- [ ] Refine the assembled workspace, including the sidebar, selected command, and history panels. Review empty and populated history, long labels, and the narrow layout in both themes before proceeding.
 
 ### Stage 4 — Integrated verification and human review
 
@@ -96,10 +98,16 @@ Captured the workspace with history and the open palette in the production app a
 - **Stage 3, workspace:** Let the header controls shrink or wrap when space runs out, preserving the 760px breakpoint. Align panel content toward the top and reduce excess minimum height, especially on narrow screens. Review the result with empty and full history and a long command label. Keep the page-matched panels and matching icon tiles as the baseline.
 - **Motion:** Review the existing delayed opacity rule on the trigger and evaluate a transition only where an actual state change benefits from it. Check reduced motion and immediate feedback if a transition changes.
 
+### Palette refinement and header clipping fix
+
+The palette now uses a shared 16px inset for the title, search icon, group labels, and result icon tiles. At narrow widths it has 12px side gutters at the default browser font size. The search focus ring and active-option outline remain distinct, and the smaller search outline retains theme contrast. The header groups the trigger and Theme select so they can wrap together below the title before the existing 760px stacked layout takes over.
+
+Chromium verified alignment, gutters, search focus, hover and active-state distinction, filtered and empty results, and focus and selection outlines in forced colours. App and Storybook captures covered 1200px and 390px in both themes. The header fits at 760px, 761px, 820px, and 900px. Both production builds and lint passed, along with 151 Vitest and 45 Playwright tests. The final header regression rerun passed in Chromium, Firefox, and WebKit. The passing palette keyboard story still emitted React `act()` warnings.
+
 ## Completion summary
 
-- **Outcome:** Stage 1 baseline captured and treatments proposed for review.
-- **Verification results:** Chromium baseline captures in both themes and viewport sizes. Header clipping reproduced at 761px and 820px. Implementation checks remain pending.
-- **Outstanding issues:** Maintainer review of the proposed treatments before Stage 2.
+- **Outcome:** Palette refinement and header clipping fix ready for review.
+- **Verification results:** See the baseline and implementation notes for the browser checks, test totals, and warnings.
+- **Outstanding issues:** Maintainer review of the palette and the rest of Stage 3.
 - **Deferred work:** Storybook documentation refinement.
 - **Related commits or pull requests:** Pending implementation.

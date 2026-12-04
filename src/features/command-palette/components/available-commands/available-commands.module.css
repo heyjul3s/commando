@@ -3,12 +3,12 @@
     box-sizing: border-box;
     height: min(480px, 64dvh, max(0px, calc(100dvh - 150px)));
     overflow: auto;
-    padding: 10px;
+    padding: var(--spacing-8);
     scrollbar-gutter: stable;
   }
 
   .available-commands__group + .available-commands__group {
-    margin-top: 12px;
+    margin-top: var(--spacing-12);
   }
 
   .available-commands__group-label {
@@ -17,7 +17,7 @@
     font-weight: 700;
     letter-spacing: 0;
     margin: 0;
-    padding: 8px 10px;
+    padding: var(--spacing-8);
     text-transform: uppercase;
   }
 
@@ -25,14 +25,14 @@
     align-items: center;
     background: transparent;
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--radius-8);
     color: var(--color-text-primary);
     display: grid;
     font-size: var(--font-size-interactive);
-    gap: 10px;
-    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: var(--spacing-12);
+    grid-template-columns: 30px minmax(0, 1fr);
     min-height: 46px;
-    padding: 0 10px;
+    padding: 0 var(--spacing-8);
     text-align: left;
     width: 100%;
   }
@@ -50,7 +50,7 @@
 
   .available-commands__item-icon {
     background: var(--color-surface-raised);
-    border-radius: 8px;
+    border-radius: var(--radius-8);
     color: var(--color-text-secondary);
     display: grid;
     height: 30px;
