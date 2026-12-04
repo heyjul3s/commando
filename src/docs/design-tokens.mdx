@@ -4,117 +4,52 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Design tokens
 
-`src/styles.css` is the current source of truth. It defines light-mode values on
-`:root` and `[data-theme='light']`, with dark-mode overrides beneath `[data-theme='dark']`. Values use CSS LCH;
-components consume them through custom properties rather than copying colour values.
+The app and Storybook import `src/styles.css` as their shared entry point.
+The foundation files under `src/styles/` define three levels of use.
+
+- **Primitives** in `primitives.css` define theme-independent values such as
+  `--color-jade-800`, `--font-size-16`, and `--spacing-24`.
+- **Semantic roles** in `semantic.css` express purpose, such as
+  `--color-surface-base` and `--font-size-body`. `themes.css` remaps colour roles
+  for dark mode while keeping their names stable.
+- **Component tokens** can be scoped to a CSS Module where an element needs
+  independent styling control.
 
 ## Choose by purpose
 
-<table>
-  <thead>
-    <tr>
-      <th scope="col">Family</th>
-      <th scope="col">Tokens</th>
-      <th scope="col">Use</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Brand</td>
-      <td>
-        <code>--brand-primary</code>, <code>--brand-primary-muted</code>,{' '}
-        <code>--brand-primary-strong</code>
-      </td>
-      <td>Brand palette primitives</td>
-    </tr>
-    <tr>
-      <td>Accent</td>
-      <td>
-        <code>--color-accent</code>, <code>--color-accent-muted</code>
-      </td>
-      <td>Semantic aliases for emphasis</td>
-    </tr>
-    <tr>
-      <td>Page</td>
-      <td>
-        <code>--color-background</code>
-      </td>
-      <td>Workspace and page backdrop</td>
-    </tr>
-    <tr>
-      <td>Surface</td>
-      <td>
-        <code>--color-surface</code>, <code>--color-surface-raised</code>,{' '}
-        <code>--color-surface-muted</code>, <code>--color-surface-soft</code>
-      </td>
-      <td>Containers at different visual levels</td>
-    </tr>
-    <tr>
-      <td>Interaction</td>
-      <td>
-        <code>--color-surface-hover</code>
-      </td>
-      <td>Hovered or highlighted command rows</td>
-    </tr>
-    <tr>
-      <td>Text</td>
-      <td>
-        <code>--color-text-primary</code>, <code>--color-text-secondary</code>,{' '}
-        <code>--color-text-muted</code>, <code>--color-text-soft</code>,{' '}
-        <code>--color-text-inverse</code>
-      </td>
-      <td>Text hierarchy and inverse text</td>
-    </tr>
-    <tr>
-      <td>Icon</td>
-      <td>
-        <code>--color-icon-muted</code>
-      </td>
-      <td>Supporting icon colour</td>
-    </tr>
-    <tr>
-      <td>Border</td>
-      <td>
-        <code>--color-border</code>, <code>--color-border-strong</code>,{' '}
-        <code>--color-border-subtle</code>, <code>--color-border-weak</code>
-      </td>
-      <td>Container boundaries and separators</td>
-    </tr>
-    <tr>
-      <td>Overlay</td>
-      <td>
-        <code>--color-overlay</code>, <code>--color-transparent</code>
-      </td>
-      <td>Modal scrim and deliberately transparent backgrounds</td>
-    </tr>
-    <tr>
-      <td>Shadow</td>
-      <td>
-        <code>--shadow-xs</code>, <code>--shadow-lg</code>, <code>--shadow-overlay</code>
-      </td>
-      <td>Subtle separation, elevated containers, and modal depth</td>
-    </tr>
-  </tbody>
-</table>
+| Role               | Examples                                                                     | Use                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Surface            | `--color-surface-base`, `--color-surface-raised`, `--color-surface-floating` | Page and workspace, raised groups, and floating dialogs                                                                 |
+| Interaction        | `--color-surface-hover`, `--color-surface-selected`, `--color-text-selected` | Distinguish a hovered option from the current candidate. Pair the selected surface and text with a contrasting outline. |
+| Text               | `--color-text-primary`, `--color-text-secondary`                             | Main labels and supporting text                                                                                         |
+| Accent             | `--color-accent-primary`, `--color-accent-secondary`                         | Lime for primary emphasis, coral for secondary accents                                                                  |
+| Border             | `--color-border-subtle`, `--color-border-strong`                             | Decorative separation and meaningful control boundaries                                                                 |
+| Typography         | `--font-size-body`, `--font-weight-title`, `--line-height-interactive`       | Assign an agreed type role to text or controls                                                                          |
+| Spacing and radius | `--spacing-16`, `--radius-8`                                                 | Use the primitive directly when it matches the intended value                                                           |
+| Motion             | `--duration-300`, `--duration-400`                                           | Functional motion durations. Choose timings in context and respect reduced motion.                                      |
 
-“Inverse” is a role, not a guarantee that the token contrasts with every brand
-colour. Verify the actual foreground/background pair before using it.
+The colour primitives draw from Jade, Ivory, Lime, Coral, and white. Tonal
+layering supplies most of the visual depth. The existing palette scrim and
+shadow treatments remain while their replacements are deferred.
 
 ## Live theme samples
 
-These samples resolve the real CSS variables. They show surfaces and hierarchy,
-not a contrast certification. Each sample explicitly sets its own theme, so both
-remain accurate when the Storybook preview theme changes.
+Each sample resolves the shipped CSS variables within its own theme scope.
+Both samples keep their theme when the Storybook preview theme changes.
 
 <div
-  style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16 }}
+  style={{
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+    gap: 'var(--spacing-16)',
+  }}
 >
   <section
     data-theme="light"
     aria-label="Light token sample"
     style={{
-      padding: 20,
-      borderRadius: 8,
+      padding: 'var(--spacing-24)',
+      borderRadius: 'var(--radius-8)',
       background: 'var(--color-surface-base)',
       color: 'var(--color-text-primary)',
     }}
@@ -122,9 +57,9 @@ remain accurate when the Storybook preview theme changes.
     <h3 style={{ color: 'inherit', marginTop: 0 }}>Default light theme</h3>
     <div
       style={{
-        padding: 16,
+        padding: 'var(--spacing-16)',
         border: '1px solid var(--color-border-strong)',
-        borderRadius: 8,
+        borderRadius: 'var(--radius-8)',
         background: 'var(--color-surface-raised)',
       }}
     >
@@ -134,13 +69,15 @@ remain accurate when the Storybook preview theme changes.
       <p style={{ color: 'var(--color-text-secondary)' }}>Supporting text</p>
       <div
         style={{
-          padding: 12,
-          borderRadius: 8,
-          background: 'var(--color-surface-hover)',
-          color: 'var(--color-text-primary)',
+          padding: 'var(--spacing-12)',
+          borderRadius: 'var(--radius-8)',
+          background: 'var(--color-surface-selected)',
+          color: 'var(--color-text-selected)',
+          outline: '2px solid currentColor',
+          outlineOffset: -2,
         }}
       >
-        Highlighted row
+        <span>Active command</span>
       </div>
     </div>
   </section>
@@ -148,8 +85,8 @@ remain accurate when the Storybook preview theme changes.
     data-theme="dark"
     aria-label="Dark token sample"
     style={{
-      padding: 20,
-      borderRadius: 8,
+      padding: 'var(--spacing-24)',
+      borderRadius: 'var(--radius-8)',
       background: 'var(--color-surface-base)',
       color: 'var(--color-text-primary)',
     }}
@@ -157,9 +94,9 @@ remain accurate when the Storybook preview theme changes.
     <h3 style={{ color: 'inherit', marginTop: 0 }}>Dark theme override</h3>
     <div
       style={{
-        padding: 16,
+        padding: 'var(--spacing-16)',
         border: '1px solid var(--color-border-strong)',
-        borderRadius: 8,
+        borderRadius: 'var(--radius-8)',
         background: 'var(--color-surface-raised)',
       }}
     >
@@ -169,13 +106,15 @@ remain accurate when the Storybook preview theme changes.
       <p style={{ color: 'var(--color-text-secondary)' }}>Supporting text</p>
       <div
         style={{
-          padding: 12,
-          borderRadius: 8,
-          background: 'var(--color-surface-hover)',
-          color: 'var(--color-text-primary)',
+          padding: 'var(--spacing-12)',
+          borderRadius: 'var(--radius-8)',
+          background: 'var(--color-surface-selected)',
+          color: 'var(--color-text-selected)',
+          outline: '2px solid currentColor',
+          outlineOffset: -2,
         }}
       >
-        Highlighted row
+        <span>Active command</span>
       </div>
     </div>
   </section>
@@ -210,7 +149,8 @@ variables; removing that attribute restores inherited values. A nested
 
 ## Extending the token set
 
-Use a semantic token when an existing role fits. Add new roles with both theme
-values and examples of their intended pairings. Keep theme overrides together in
-`styles.css`. Spacing, typography, and radii remain component CSS values today;
-this page does not imply those scales are already tokenized.
+Use a semantic token when an existing role fits. Use a primitive directly for
+an applicable scale value and keep component-specific layout constraints local.
+Define default role mappings in `semantic.css` and dark overrides in `themes.css`.
+Verify foreground, border, focus, and state indicators on their actual surfaces
+in both themes.

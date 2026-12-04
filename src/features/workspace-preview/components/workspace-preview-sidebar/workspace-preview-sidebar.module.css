@@ -20,7 +20,7 @@
   }
 
   .workspace-preview-sidebar__pill {
-    background: var(--color-border);
+    background: var(--color-border-subtle);
     border-radius: 999px;
     height: 8px;
     width: 32px;

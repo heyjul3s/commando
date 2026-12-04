@@ -56,6 +56,21 @@ describe('Command Palette', () => {
     });
   });
 
+  test('keeps the active option visible when keyboard navigation wraps', async ({ page }) => {
+    const app = getAppLocators(page);
+    await page.setViewportSize({ height: 440, width: 360 });
+    await app.openPaletteButton.click();
+    await expect(app.searchInput).toBeFocused();
+
+    await app.searchInput.press('ArrowUp');
+    await expect(app.commandOptions.last()).toHaveAttribute('aria-selected', 'true');
+    await expect(app.commandOptions.last()).toBeInViewport({ ratio: 0.95 });
+
+    await app.searchInput.press('ArrowDown');
+    await expect(app.commandOptions.first()).toHaveAttribute('aria-selected', 'true');
+    await expect(app.commandOptions.first()).toBeInViewport({ ratio: 0.95 });
+  });
+
   test('keeps the palette open when navigating and selecting empty results', async ({ page }) => {
     const app = getAppLocators(page);
 

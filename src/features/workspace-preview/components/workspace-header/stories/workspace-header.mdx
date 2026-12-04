@@ -41,14 +41,16 @@ but there is no visible dialog to open in that isolated story.
 
 ## Visual state
 
-The Default story uses a raised surface and a fresh, initially closed palette
+The Default story follows the preview theme and uses a fresh, initially closed palette
 store. Resize the browser below 760px to inspect the actual responsive layout:
 the title and trigger stack vertically and the trigger fills the available width.
 There is no separate open-state visual variant because the header does not
 change its appearance when the palette opens.
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.Dark} />
+
+The [Dark story](?path=/story/features-workspace-preview-workspace-header-states--dark)
+sets the preview theme to Dark for that story.
 
 ## Interactions
 

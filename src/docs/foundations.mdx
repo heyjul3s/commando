@@ -53,24 +53,21 @@ explains the visual language, component states, and the way the two features coo
 
 ## Visual language
 
-Use quiet, neutral surfaces to separate the workspace from the raised command
-palette. Orange brand colours provide emphasis; semantic tokens decide where that
-emphasis belongs. A command's label remains the primary information, with its icon
-and group label helping recognition and scanning.
+Organic Machine uses jade-tinted neutrals and warm ivory to separate the workspace
+from the floating command palette. Lime signals selection and primary emphasis.
+Coral is available for secondary accents. A command's label carries the primary
+information, supported by its icon and group label.
 
 A highlight identifies the current candidate. It does not mean that the user has
 executed or chosen that command. Keep that distinction visible in examples and status text.
 
 ## Typography and layout
 
-The global font stack starts with Inter and falls back to platform sans-serif
-fonts. The repository does not currently bundle an Inter font file, so rendering
-can differ between machines. Component styles define sizes, spacing, and radii
-locally; there is not yet a shared typography or spacing token scale.
-
-Use existing component patterns when extending the interface. Introduce a shared
-scale when there is a deliberate design decision behind it, rather than treating
-repeated numeric values as an established system.
+The global font stack uses self-hosted variable Manrope for Latin text with a
+system sans-serif fallback. The root is set to `100%` so relative type, spacing,
+and radius tokens follow the browser's font-size preference. Their reference
+measurements assume a 16px default. Component-specific layout limits stay in
+colocated CSS Modules.
 
 ## Components and ownership
 
@@ -86,6 +83,7 @@ src/
 │       ├── components/
 │       └── store/
 ├── shared/                     Constants and general utilities
+├── styles/                     Primitives, semantic mappings, themes, and base styles
 └── docs/                       Cross-feature Storybook documentation
 ```
 
@@ -99,7 +97,11 @@ feature store; calculations that have no React dependency live in utilities.
 workflow and include executable assertions. Feature overview pages explain how
 components cooperate. Component documentation stays beside its stories.
 
-The preview imports the application's global styles and wraps stories in
-`AppProviders`. A story can add a nearer provider for controlled initial state.
-Theme tokens and the component's surrounding surface are separate requirements:
-a themed component can still be shown on the wrong background.
+The app and preview both import `src/styles.css`, which orders the `reset`,
+`tokens`, `base`, and `components` cascade layers. BrowserUX supplies the reset,
+and component CSS Modules use the components layer.
+
+The preview wraps stories in `AppProviders` with theme persistence disabled.
+Use the theme toolbar to review ordinary stories in Light, Dark, or System.
+Deliberate examples can use a scoped theme, and isolated component stories
+should supply the surface their component normally sits on.

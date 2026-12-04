@@ -124,7 +124,13 @@ export const withAvailableCommandsFixture: Decorator = (Story, context) => {
     ...fixture,
     children: createElement(
       'div',
-      { style: { width: 'min(560px, 90vw)' } },
+      {
+        style: {
+          background: 'var(--color-surface-floating)',
+          color: 'var(--color-text-primary)',
+          width: 'min(560px, 90vw)',
+        },
+      },
       Story({ args: { ...context.args, listboxId } }),
       context.parameters.showHighlightStatus ? createElement(HighlightStatus) : null,
       context.parameters.showSelectionStatus ? createElement(SelectionStatus) : null,

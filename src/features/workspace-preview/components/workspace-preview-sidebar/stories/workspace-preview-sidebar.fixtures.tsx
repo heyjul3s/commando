@@ -4,7 +4,7 @@ import type { ReactRenderer, StoryContext } from '@storybook/react-vite';
 import type { PartialStoryFn } from 'storybook/internal/types';
 
 export function withSidebarFixture(Story: PartialStoryFn<ReactRenderer>, context: StoryContext) {
-  const theme = context.parameters.sidebarTheme ?? 'light';
+  const theme = context.parameters.sidebarTheme;
 
   return (
     <div className={styles.fixture} data-theme={theme}>

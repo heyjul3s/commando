@@ -1,4 +1,13 @@
 @layer base {
+  :root {
+    --bux-font-size: var(--font-size-body);
+    font-size: 100%;
+  }
+
+  body {
+    line-height: var(--line-height-body);
+  }
+
   :root,
   [data-theme='light'] {
     background: var(--color-surface-base);
@@ -12,14 +21,14 @@
   }
 
   kbd {
-    background: var(--color-surface-soft);
-    border: 1px solid var(--color-border);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 6px;
     color: var(--color-text-secondary);
-    font-size: 1.2rem;
-    font-weight: 700;
-    height: 24px;
-    line-height: 16px;
+    font-size: var(--font-size-supplementary);
+    font-weight: var(--font-weight-700);
+    line-height: var(--line-height-supplementary);
+    min-height: 24px;
     min-width: 30px;
     padding: 3px 7px;
     text-align: center;

@@ -1,6 +1,6 @@
 @layer components {
   .fixture {
-    background: var(--color-background);
+    background: var(--color-surface-base);
     display: grid;
     min-height: 100vh;
     padding: 24px;
@@ -8,7 +8,7 @@
   }
 
   .fixture__surface {
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-subtle);
     border-radius: 8px;
     display: grid;
     min-height: 480px;

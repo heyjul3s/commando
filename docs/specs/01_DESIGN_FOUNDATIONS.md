@@ -70,9 +70,9 @@ Work through these stages in order. Run each stage's checks and record the resul
 
 ### Stage 4 — Align Storybook and documentation
 
-- [ ] Make ordinary stories follow the preview theme and scope explicit overrides to deliberate examples. Preserve the nested theme scopes in the token samples.
-- [ ] Update the foundation and token docs to reflect the implementation and confirm the live examples use the shipped CSS mappings.
-- [ ] Verify toolbar switching in the sidebar and composed stories, isolation of explicit theme overrides, and independence from the application's saved preference.
+- [x] Make ordinary stories follow the preview theme and scope explicit overrides to deliberate examples. Preserve the nested theme scopes in the token samples.
+- [x] Update the foundation and token docs to reflect the implementation and confirm the live examples use the shipped CSS mappings.
+- [x] Verify toolbar switching in the sidebar and composed stories, isolation of explicit theme overrides, and independence from the application's saved preference.
 
 ### Stage 5 — Clean up and verify for human review
 
@@ -114,6 +114,10 @@ The maintainer then chose the page's base surface for both workspace panels and 
 Stage 3 restored the root to `100%`, mapped the BrowserUX body size to the body typography token, and converted legacy sizing alongside the role migration. The 760px breakpoint and the maintainer's workspace panel and icon treatments were retained. Existing overlay and shadow values remain while their replacements are deferred. The palette uses a floating surface. A distinct outline identifies the active option, and the list scrolls it into view when keyboard navigation wraps. Tracking mouse movement instead of entry prevents a stationary pointer from changing the active option when the list scrolls.
 
 Stage 3 verification passed for both production builds, TypeScript, Stylelint, Oxlint, and all 87 jsdom tests. Chromium confirmed the app and Storybook root, body, native select sizing, and theme scheme at 16px and 20px browser font defaults in both themes. The 20px checks used a 360 × 440 viewport and verified absence of horizontal overflow. The app checks also confirmed visible focus and active-option visibility during keyboard wraparound. The hover and wraparound Playwright cases passed in Chromium, Firefox, and WebKit. Full Storybook browser tests, the full end-to-end suite, and human visual review remain for the later stages.
+
+Stage 4 removed the sidebar fixture's default light override and retained its scoped Dark example. The header docs link to the standalone Dark story so its preview-wide override is isolated from the inline canvases. The Available Commands fixture uses the palette's floating surface. The foundations and token docs describe the layered CSS, self-hosted Manrope, relative scales, and semantic roles, with scoped samples using the shipped surface and selection tokens.
+
+Both production builds, TypeScript, Oxlint, Prettier, and all 60 Storybook browser tests passed. The palette keyboard-selection story emitted React `act()` warnings while passing. A separate Chromium check of the built Storybook manager verified toolbar switching for the sidebar and composed workspace, isolation of the sidebar Dark example, the standalone Dark header, and computed values in both token samples. Storybook shared an origin with the app during the check, and the app's saved System preference survived toolbar changes and reload.
 
 ## Completion summary
 
