@@ -1,6 +1,9 @@
 # Commando
 
-A command palette showcase built with React, TypeScript, Vite, and Zustand. Search a command catalogue, navigate with the keyboard, and see your selection and recent history in a responsive workspace preview. Visit the **application demo** at [https://heyjul3s.github.io/commando](https://heyjul3s.github.io/commando) or the **Storybook component documentation** at [https://heyjul3s.github.io/commando/storybook](https://heyjul3s.github.io/commando/storybook)
+A command palette and design system showcase built with React, TypeScript, Vite, and Zustand. Open the command menu, search the catalogue, and choose a command to see it in **Last selected** and **Recent commands**.
+
+- [Application demo](https://heyjul3s.github.io/commando/)
+- [Storybook design system and component documentation](https://heyjul3s.github.io/commando/storybook/)
 
 ## Features
 
@@ -11,7 +14,11 @@ A command palette showcase built with React, TypeScript, Vite, and Zustand. Sear
 - Light, Dark, and System themes with a saved preference.
 - Storybook component previews, interaction tests, and documentation.
 
-Commands are demo selections; they update the workspace rather than execute the named action. The Theme select controls the actual appearance.
+Commands update the demo workspace. The Theme control switches between Light, Dark, and your system preference.
+
+## AI-assisted development
+
+Commando's refinement was an experiment in AI-assisted development. The maintainer set up the project tooling and built the original foundations, then directed the design, reviewed the changes, and approved what shipped. AI assisted with the design-system audit, visual exploration, implementation, documentation, and verification. The [decision records](docs/decisions/) document the contributions and accepted decisions.
 
 ## Getting started
 
