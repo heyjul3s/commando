@@ -36,7 +36,7 @@ export function WorkspacePreview() {
               </span>
             </h2>
 
-            <p>A single command palette UI component demo</p>
+            <p>Open the command menu and pick a command to see it here and in Recent commands.</p>
           </section>
 
           <WorkspaceRecentCommands />

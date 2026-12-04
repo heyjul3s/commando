@@ -51,6 +51,10 @@
     text-align: start;
   }
 
+  .workspace-recent-commands__clear-button:disabled {
+    color: var(--color-text-secondary);
+  }
+
   .workspace-recent-commands__row svg,
   .workspace-recent-commands__clear-button svg {
     flex-shrink: 0;
