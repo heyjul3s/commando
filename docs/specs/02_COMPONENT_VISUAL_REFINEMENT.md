@@ -2,7 +2,7 @@
 
 - **Created:** 2026-12-04
 - **Updated:** 2026-12-04
-- **Status:** In Progress
+- **Status:** Complete
 
 ## Objective
 
@@ -62,18 +62,19 @@ Refine the existing command palette and workspace components so they read as one
 
 - [x] Fix the verified header clipping above the 760px breakpoint and add a regression test. Addressed alongside Stage 2 at the maintainer's request.
 - [x] Refine the assembled workspace, including the sidebar, selected command, and history panels. Verify empty and populated history, long labels, and the narrow layout in both themes.
-- [ ] Review the workspace treatment with the maintainer before integrated verification.
+- [x] Review the workspace treatment with the maintainer before integrated verification.
 
 ### Stage 4 — Integrated verification and human review
 
-- [ ] Update affected stories where needed. Run the checks below, record results against the acceptance criteria, and present both themes for review.
+- [x] Update affected story documentation, run integrated verification, and prepare both themes for review.
+- [x] Record maintainer sign-off on the integrated app and Storybook in both themes.
 
 ## Acceptance criteria
 
-- [ ] **AC-01** The command palette and workspace exhibit a coherent and deliberate visual character. Typography, spacing, composition, surface hierarchy and interaction treatments are consistent across equivalent elements. The maintainer accepts the visual direction and component treatments following review in both themes.
-- [ ] **AC-02** The composed app and representative stories render in both themes. At narrow widths and with enlarged text, controls and key content remain visible and usable.
-- [ ] **AC-03** Hover, keyboard focus, the active command, and applicable disabled or empty states remain identifiable. Functional boundaries and text meet applicable contrast requirements, and forced-colours indicators remain visible.
-- [ ] **AC-04** Relevant automated checks and both production builds pass. The maintainer reviews and accepts the composed visuals in both themes.
+- [x] **AC-01** The command palette and workspace exhibit a coherent and deliberate visual character. Typography, spacing, composition, surface hierarchy and interaction treatments are consistent across equivalent elements. The maintainer accepts the visual direction and component treatments following review in both themes.
+- [x] **AC-02** The composed app and representative stories render in both themes. At narrow widths and with enlarged text, controls and key content remain visible and usable.
+- [x] **AC-03** Hover, keyboard focus, the active command, and applicable disabled or empty states remain identifiable. Functional boundaries and text meet applicable contrast requirements, and forced-colours indicators remain visible.
+- [x] **AC-04** Relevant automated checks and both production builds pass. The maintainer reviews and accepts the composed visuals in both themes.
 
 ## Verification
 
@@ -117,10 +118,20 @@ The workspace review surfaced BrowserUX's orange scrollbar hover colour. The sha
 
 Maintainer feedback on the Last selected panel reversed the top-aligned, compact treatment. The panel again anchors its content at the bottom and uses the original insets and minimum heights. It retains the icon and label wrapping needed for enlarged text. The app and Storybook builds and CSS checks passed. Chromium verified the restored bottom insets and long-label wrapping in both themes.
 
+The maintainer accepted the workspace treatment after the final title alignment adjustment. Single-line titles stay centred beside the icon. When a title wraps on a narrow screen, the icon aligns with the first line. Chromium, Firefox, and WebKit verified the single-line and wrapped layouts at 1200px, 640px, and 325px.
+
+### Integrated verification
+
+Updated the palette, workspace header, and workspace overview docs to describe the implemented narrow layouts and state indicators. Their existing stories cover the reviewed states.
+
+Lint and both production builds passed on the integrated changes. All 151 Vitest tests, including the Storybook browser tests, and all 45 Playwright tests across Chromium, Firefox, and WebKit passed. The passing palette keyboard-selection story still emitted React `act()` warnings.
+
+Chromium verified wide and narrow app and Storybook layouts in both themes, including 360px and 761px at a 20px browser font default. The header fit at 760px, 761px, 820px, and 900px. The palette retained distinct hover, active and focus treatments and usable filtered and empty states. The workspace covered empty, populated and full history and long labels. Sampled normal text contrast was at least 5.51:1. Measured focus, control boundaries and other non-text indicators were at least 4.57:1. Search focus, active selection and Theme control focus remained visible in forced colours. Captures are ready for maintainer review.
+
 ## Completion summary
 
-- **Outcome:** Palette refinement accepted. Workspace refinement and the header clipping fix are ready for integrated review.
-- **Verification results:** See the baseline and implementation notes for the browser checks, test totals, and warnings.
-- **Outstanding issues:** Maintainer review of the workspace before Stage 4 integrated verification.
+- **Outcome:** The maintainer accepted the integrated palette and workspace refinements after reviewing the light and dark app and Storybook previews. The header clipping fix is included.
+- **Verification results:** AC-01 through AC-04 are complete. Lint, both production builds, all 151 Vitest tests, and all 45 Playwright tests passed. See Integrated verification for the browser checks and the recorded React warning.
+- **Outstanding issues:** No outstanding acceptance criteria for this specification.
 - **Deferred work:** Storybook documentation refinement.
-- **Related commits or pull requests:** Pending implementation.
+- **Related commits or pull requests:** `461a600` (palette refinement and header clipping), `6a62695` (workspace refinement and review fixes). Stage 4 documentation and verification notes are in the working tree.

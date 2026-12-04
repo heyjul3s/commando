@@ -92,7 +92,9 @@ stories/
 The header displays Search Commands and labels the dialog through its heading.
 The top-right X is named Close command palette; the separate SearchX control is
 named Clear search. Results use a consistent viewport-aware height and scroll
-when needed.
+when needed. At 760px or less, the dialog keeps a gutter on both sides.
+The input focus ring marks where keyboard input goes, and a separate inset
+outline identifies the active result.
 
 The dialog uses `focus-trap-react` to contain Tab and Shift+Tab navigation,
 focus the search input initially, and restore the previously focused control on
