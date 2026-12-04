@@ -1,71 +1,29 @@
-import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks';
-
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from './workspace-preview-sidebar.stories';
 
 <Meta title="Features/Workspace Preview/Sidebar/Overview" />
 
 # Workspace sidebar
 
-The sidebar supplies the workspace showcase's compact visual identity. A command
-symbol and a set of pill-shaped markers suggest a surrounding application without
-adding a second working navigation system to the demo.
-
-## Presentational scope
-
-This component has no props, store subscriptions, custom hook, or interaction
-handlers. The markers are decorative `div` elements. They are not links, tabs, or
-buttons, and the active-looking marker does not reflect a route or store value.
-
-Do not give these markers interaction stories that imply navigation works. If the
-sidebar later becomes real navigation, introduce actual destinations, meaningful
-names, and appropriate active-state semantics as part of that change.
-
-## Integration
-
-<Source language="tsx" code={`<WorkspacePreviewSidebar />`} />
-
-The component can render without feature providers. It still needs the shared
-global styles for colour tokens and its CSS module for layout. Within the assembled
-workspace, its dimensions and placement cooperate with the workspace's container.
-
-For a standalone story, provide enough surrounding height to inspect the full
-sidebar. A cropped icon or a very small centred canvas can hide the role it plays
-in the screen composition.
-
-## Visual states
-
-The standalone fixture uses the same 76px sidebar width as the workspace grid,
-with a 480px-tall surface so the brand mark and decorative markers can be reviewed
-in context. It adds no labels, navigation controls, or test readouts.
-
-Default follows the preview's theme toolbar. Dark applies dark theme tokens
-within its fixture, including its surrounding background.
+The sidebar frames the workspace with a command icon and decorative markers.
+The markers show the demo's visual context and have no navigation actions.
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.Dark} />
 
-At viewport widths of 760px or less, the component hides through its production
-media query. Use the assembled Workspace Preview stories to inspect that layout
-alongside the rest of the workspace. Narrowing only the story's container does
-not activate a viewport media query.
+## Usage and layout
 
-There are no interaction stories because the component has no interactive
-behaviour. Review the brand mark alignment, marker spacing, surface, and border
-contrast in both themes. The [workspace feature overview](./?path=/docs/features-workspace-preview-overview--docs)
-shows the assembled layout.
+`WorkspacePreviewSidebar` takes no props or providers. It uses the shared
+colour tokens and the workspace grid's 76px sidebar column. It hides at viewport
+widths of 760px or less. Use the assembled
+[Workspace Layout](./?path=/story/features-workspace-preview-workspace-layout-states--default)
+to see what changes around it at that width.
 
-## Story organisation
+The current wrapper exposes a named navigation landmark. Its icon is hidden
+from assistive technology and its markers have no focus stops.
 
-```text
-stories/
-├── workspace-preview-sidebar.stories.tsx         # light and dark visual states.
-├── workspace-preview-sidebar.fixtures.tsx        # scoped theme and preview surface.
-└── workspace-preview-sidebar-stories.module.css  # standalone preview dimensions.
-```
+## Stories
 
-## Accessibility boundary
-
-The wrapper currently uses a named navigation landmark, while its children contain
-no actionable destinations. The command icon is hidden from assistive technology.
-If the sidebar remains decorative, review whether the navigation landmark itself
-still communicates a useful purpose; it should not suggest controls that do not exist.
+[Default](./?path=/story/features-workspace-preview-sidebar-states--default)
+follows the theme toolbar. The
+[Dark example](./?path=/story/features-workspace-preview-sidebar-states--dark)
+applies dark tokens inside its fixture.

@@ -59,8 +59,8 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 
 ### Stage 2 — Component and feature documentation
 
-- [ ] Start with Search Bar, Command Palette dialog, and Recent Commands. Bring usage and representative examples forward, link to detailed scenarios, and correct stale guidance, including the Workspace overview's description of history persistence.
-- [ ] Apply the resulting structure across the other existing pages. Verify the edited pages against production behaviour and retain all existing story coverage.
+- [x] Start with Search Bar, Command Palette dialog, and Recent Commands. Bring usage and representative examples forward, link to detailed scenarios, and correct stale guidance, including the Workspace overview's description of history persistence.
+- [x] Apply the resulting structure across the other existing pages. Verify the edited pages against production behaviour and retain all existing story coverage.
 
 ### Stage 3 — Legibility and responsive presentation
 
@@ -73,7 +73,7 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 ## Acceptance criteria
 
 - [x] **AC-01** From Getting Started, readers can reach token guidance, both feature overviews, and each component's overview and key stories. Navigation labels identify the destination, and affected internal links resolve.
-- [ ] **AC-02** Each component overview explains its purpose and integration needs near the start, with a representative preview. Additional examples and maintainer details are easy to find. Documented states match the rendered examples.
+- [x] **AC-02** Each component overview explains its purpose and integration needs near the start, with a representative preview. Additional examples and maintainer details are easy to find. Documented states match the rendered examples.
 - [ ] **AC-03** Representative documentation, including Design Tokens, is readable at desktop and narrow viewport widths, including 320 CSS px where applicable under WCAG 2.2 AA reflow requirements. No unnecessary page-wide horizontal overflow occurs. At 200% text enlargement, prose and essential navigation remain usable. Long prose and full-width examples are sized independently. Content requiring two-dimensional presentation may use contained scrolling where appropriate.
 - [ ] **AC-04** Live token samples render their intended themes, ordinary stories follow the toolbar, and explicit overrides remain scoped. Existing story interactions and automated accessibility checks pass.
 - [ ] **AC-05** The Storybook production build and applicable lint checks pass. The maintainer reviews the revised navigation and representative pages.
@@ -97,10 +97,16 @@ The production Storybook build, lint, and all 60 Storybook browser tests passed.
 
 Follow-up on the navigation review replaced JSX anchors in running feature copy and guide lists with Markdown links to the same manager routes. This keeps surrounding text inline after formatting. The final Available Commands paragraph was condensed and links to Design Tokens. All 20 internal links resolve against the built index, and Chromium verified representative paragraphs and the manager destinations.
 
+### Stage 2 — Component and feature documentation
+
+The seven component guides lead with purpose, one representative preview, and usage. State and interaction examples remain in the sidebar and are linked from the guides. The feature overviews retain composition, store ownership, and persistence guidance. Workspace Preview now explains that its seeded story uses memory, while the demo app persists recent IDs in browser storage. The Recent Commands fixture's minimum height was removed so the example reflects its natural height.
+
+Lint and the production Storybook build passed, along with all 60 Storybook browser tests. The passing palette keyboard-selection test emitted the existing React `act()` warnings. The ten affected Recent Commands tests passed again after the fixture adjustment. All 67 internal links resolve against the built index, which retains the same docs and story IDs. Chromium verified the nine edited pages in both themes, including their representative states and a link to an executable interaction. The narrow token-reference overflow remains Stage 3 work.
+
 ## Completion summary
 
-- **Outcome:** Stage 1 navigation is ready for review.
-- **Verification results:** AC-01 verified in the built manager. See the Stage 1 notes for test and link checks.
-- **Outstanding issues:** Component documentation, responsive legibility, and integrated review remain pending.
+- **Outcome:** Navigation and component documentation are ready for review.
+- **Verification results:** AC-01 and AC-02 verified in the built manager. See the Stage 1 and 2 notes for test, link, and rendered-state checks.
+- **Outstanding issues:** Responsive legibility and integrated review remain pending.
 - **Deferred work:** See out-of-scope items above.
 - **Related commits or pull requests:** Pending implementation.

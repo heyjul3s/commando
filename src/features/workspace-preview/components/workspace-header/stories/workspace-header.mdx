@@ -1,97 +1,32 @@
-import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks';
-
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from './workspace-header.stories';
-import * as Interactions from './workspace-header.interactions.stories';
 
 <Meta title="Features/Workspace Preview/Workspace Header/Overview" />
 
 # Workspace header
 
-The header gives the workspace its title and provides the visible entry point to
-the command palette. It combines the “Commando” identity, a showcase label, and the
-“Open command menu” button.
-
-## State ownership
-
-`WorkspaceHeader` renders the UI. Its colocated `useWorkspaceHeader` hook reads
-palette actions and exposes `onOpenCommandPalette`. Activating the button calls
-`setIsOpen(true)`; repeated activation keeps the palette open rather than toggling it.
-
-The header takes no props and does not subscribe to open state. Its labelled Theme
-select uses the shared theme provider to choose Light, Dark, or System. It can request
-opening, but it does not render the dialog or register the global shortcut.
-
-## Integration
-
-A palette provider is required, including for an isolated header story. The global
-Storybook decorator supplies it. Mount the dialog under that same provider if the
-story should visibly open it.
-
-<Source
-  language="tsx"
-  code={`<AppProviders>
-  <WorkspaceHeader />
-  <CommandPalette />
-</AppProviders>`}
-/>
-
-Both feature providers are included because the dialog's command selection also
-needs the workspace store. Rendering the header alone still changes palette state,
-but there is no visible dialog to open in that isolated story.
-
-## Visual state
-
-The Default story follows the preview theme and uses a fresh, initially closed palette
-store. When the header runs out of room, the trigger and theme selector can wrap
-together below the title. At 760px or less, the title and controls stack
-vertically and the trigger fills the available width.
-There is no separate open-state visual variant because the header does not
-change its appearance when the palette opens.
+Workspace Header introduces the demo, opens the command palette, and lets users
+choose Light, Dark, or System.
 
 <Canvas of={Stories.Default} />
 
-The [Dark story](./?path=/story/features-workspace-preview-workspace-header-states--dark)
-sets the preview theme to Dark for that story.
+## Usage
 
-## Interactions
+Mount `WorkspaceHeader` under `AppProviders`. It takes no props and uses the
+palette and theme providers. Render `CommandPalette` under the same providers
+for the trigger to open a visible dialog.
 
-Each interaction has its own palette store. The separate Story fixture state
-panel reports the store's open state; it is not part of WorkspaceHeader. These
-stories intentionally do not mount the dialog or the application's shortcut
-listener. The assembled palette stories and app tests cover those flows.
+The isolated header story shows the controls and their layout. The
+[Workspace Layout story](./?path=/story/features-workspace-preview-workspace-layout-states--default)
+includes the dialog.
 
-Pointer activation, Enter, and Space each change the store from Closed to Open.
-The keyboard stories tab to the native trigger before activating it. Already
-Open starts with an open store and verifies repeated clicks keep it open.
+## Layout and interaction
 
-<Canvas of={Interactions.Pointer} />
-<Canvas of={Interactions.Enter} />
-<Canvas of={Interactions.Space} />
-<Canvas of={Interactions.AlreadyOpen} />
-<Canvas of={Interactions.ChangeTheme} />
+- The trigger opens the palette by pointer, Enter, or Space. The app supplies the global shortcut.
+- Theme is a labelled native select. The preview's settings are independent of the app's saved preference.
+- If space runs out, the two controls can wrap together below the title. At 760px or less they stack and the trigger fills the row.
 
-## Story organisation
+## Stories
 
-```text
-stories/
-├── workspace-header.stories.tsx               # Default visual preview.
-├── workspace-header.interactions.stories.tsx  # pointer, keyboard, and already-open scenarios.
-├── workspace-header.interactions.ts           # named steps, assertions, and local accessible-name constants.
-├── workspace-header.fixtures.tsx              # isolated palette provider and fixture status panel.
-└── workspace-header-stories.module.css        # preview surface and test readout styles.
-```
-
-## Keyboard and accessibility
-
-The trigger is a native button, so focused Enter and Space activation use the same
-click handler as pointer activation. Its search icon is decorative and the label
-provides its purpose.
-
-The displayed shortcut hint is currently fixed to Command+K. The application
-shortcut handler accepts both Command+K and Control+K and is mounted by App, not
-by this header. Do not assume that showing the hint installs the listener in an
-isolated story.
-
-The button does not currently expose `aria-expanded` or a dialog association.
-Review that relationship with the final dialog focus model rather than treating
-an isolated render as proof of the complete opening experience.
+- **States** — [Default](./?path=/story/features-workspace-preview-workspace-header-states--default) follows the toolbar. The [Dark story](./?path=/story/features-workspace-preview-workspace-header-states--dark) deliberately opens in dark mode.
+- **Interactions** — [Open by pointer](./?path=/story/features-workspace-preview-workspace-header-interactions--pointer), [open with Enter](./?path=/story/features-workspace-preview-workspace-header-interactions--enter), and [change theme](./?path=/story/features-workspace-preview-workspace-header-interactions--change-theme).

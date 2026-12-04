@@ -1,69 +1,33 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from './available-commands.stories';
-import * as Interactions from './available-commands.interactions.stories';
 
 <Meta title="Features/Command Palette/Available Commands/Overview" />
 
 # Available commands
 
-Displays commands grouped by category. The component reads the shared palette
-query and active index through its colocated `useAvailableCommands` hook.
-
-## Visual states
-
-An empty query displays the complete command catalogue. Matching ignores case and
-surrounding whitespace and searches both labels and group names.
-
-- Default: the full catalogue with the first command highlighted.
-- Filtered: commands matching the query `documentation`.
-- Empty: no matches for `no matching command`.
-- Highlighted: the full catalogue with the second command highlighted.
+Available Commands shows matching commands grouped by category. Moving the
+pointer changes the highlight. Choosing a row updates the workspace and closes
+the palette.
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.Filtered} />
-<Canvas of={Stories.Empty} />
-<Canvas of={Stories.Highlighted} />
 
-## Interaction
+## Usage
 
-Hovering changes the highlighted command, not the last chosen command. Clicking updates the workspace selection and
-recent history, then closes the palette. This standalone example keeps the list
-mounted so the state changes remain visible underneath it.
+Use the list beside [Search Bar](./?path=/docs/features-command-palette-search-bar-overview--docs)
+under the shared palette and workspace providers. Give both components the
+same `listboxId` so the combobox can identify the list and its active option.
+Use the floating surface around a standalone list to match the dialog.
 
-<Canvas of={Interactions.Hover} />
+## States and interaction
 
-The Hover example reports only the highlighted command. It does not report the
-workspace selection or open/closed status, because neither changes on hover.
-The assertions check the option highlight and the store-backed highlighted label;
-the selection and palette-status observers are absent from this story.
+- An empty query shows the whole catalogue. Filtering ignores case and surrounding whitespace and matches labels and group names.
+- When nothing matches, “No commands found” replaces the list.
+- The active option is outlined and scrolls into view as keyboard navigation moves. Hover and the active state have separate treatments.
+- The input handles Arrow Up, Arrow Down, and Enter. Options stay out of the Tab order in the assembled dialog.
 
-<Canvas of={Interactions.Select} />
+## API and stories
 
-The Select interaction checks that the palette starts open, hovers the Projects
-command, then clicks it and asserts its selected label and the Closed status.
-Recent history is updated by the production action but is not asserted by this story.
-Both interactions use named steps and local constants for accessible names and
-the selection attribute.
+`listboxId` is required. The optional `tabIndex` applies to the listbox container.
 
-Arrow navigation and Enter selection belong to the search input. They share the
-same active index and filtered command order as this list. Escape belongs to the
-palette keyboard hook. The assembled palette stories verify keyboard selection.
-
-## Story organisation
-
-```text
-stories/
-├── available-commands.stories.tsx               # representative visual states.
-├── available-commands.interactions.stories.tsx  # executable interaction scenarios.
-├── available-commands.interactions.ts           # named play functions and assertions.
-└── available-commands.fixtures.ts               # initial state and isolated provider setup.
-```
-
-Each example creates fresh stores using production actions. Workspace persistence
-uses isolated memory storage so the examples neither depend on nor modify saved browser history.
-
-## Background and theme
-
-Both previews use `--color-surface-floating`. See the
-[Design Tokens guide](./?path=/docs/documentation-design-tokens--docs) for checking
-contrast in both themes.
+- **States** — [Default](./?path=/story/features-command-palette-available-commands-states--default), [filtered](./?path=/story/features-command-palette-available-commands-states--filtered), [empty](./?path=/story/features-command-palette-available-commands-states--empty), and [highlighted](./?path=/story/features-command-palette-available-commands-states--highlighted).
+- **Interactions** — [Hover a result](./?path=/story/features-command-palette-available-commands-interactions--hover) and [choose a result](./?path=/story/features-command-palette-available-commands-interactions--select). The isolated Select story keeps the list mounted to show the resulting workspace state.
