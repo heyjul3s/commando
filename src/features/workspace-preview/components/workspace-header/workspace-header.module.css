@@ -6,13 +6,13 @@
     flex-wrap: wrap;
     gap: var(--spacing-24);
     justify-content: space-between;
-    padding-bottom: 28px;
+    padding-bottom: var(--spacing-24);
   }
 
   .workspace-header__eyebrow {
     color: var(--color-text-secondary);
     font-size: var(--font-size-supporting);
-    font-weight: 700;
+    font-weight: var(--font-weight-700);
     letter-spacing: 0;
     margin: 0;
     text-transform: uppercase;
@@ -23,7 +23,7 @@
     font-size: var(--font-size-display);
     letter-spacing: 0;
     line-height: var(--line-height-display);
-    margin: 6px 0 0;
+    margin: var(--spacing-4) 0 0;
   }
 
   .workspace-header__controls {
@@ -38,17 +38,15 @@
     align-items: center;
     background: var(--color-surface-raised);
     border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
+    border-radius: var(--radius-8);
     box-shadow: var(--shadow-xs);
     color: var(--color-text-secondary);
     display: flex;
     font-size: var(--font-size-interactive);
-    gap: 10px;
+    gap: var(--spacing-12);
     min-height: 44px;
     min-width: 276px;
-    opacity: 1;
-    padding: 0 10px 0 14px;
-    transition: opacity 100ms 500ms;
+    padding: var(--spacing-4) var(--spacing-12);
   }
 
   .workspace-header__trigger-button span {
@@ -61,18 +59,18 @@
     color: var(--color-text-secondary);
     display: flex;
     font-size: var(--font-size-supporting);
-    gap: 8px;
+    gap: var(--spacing-8);
   }
 
   .workspace-header__theme select {
     appearance: none;
     background: var(--color-surface-raised);
     border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
+    border-radius: var(--radius-8);
     color: var(--color-text-primary);
     font: inherit;
     font-size: var(--font-size-interactive);
-    min-height: 36px;
+    min-height: 44px;
     padding: 6px 34px 6px 14px;
   }
 
@@ -85,9 +83,14 @@
     fill: none;
     pointer-events: none;
     position: absolute;
-    right: 12px;
+    right: var(--spacing-12);
     top: 50%;
     transform: translateY(-50%);
+  }
+
+  .workspace-header__trigger-button:hover,
+  .workspace-header__theme select:hover {
+    background: var(--color-surface-hover);
   }
 
   @media (width <= 760px) {

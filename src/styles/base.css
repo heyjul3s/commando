@@ -55,6 +55,7 @@
       --bux-color-bg: var(--color-surface-base);
       --bux-color-text: var(--color-text-primary);
       --bux-focus-color: var(--color-accent-primary);
+      --bux-scrollbar-thumb-hover: var(--color-text-secondary);
     }
   }
 }

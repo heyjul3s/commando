@@ -56,12 +56,13 @@ Refine the existing command palette and workspace components so they read as one
 ### Stage 2 — Command palette
 
 - [x] Refine the dialog, search row, and results as a composition. Verify default, filtered, empty, hover, active, and focus states in both themes.
-- [ ] Review the refined palette with the maintainer before the broader workspace pass.
+- [x] Review the refined palette with the maintainer before the broader workspace pass.
 
 ### Stage 3 — Workspace
 
 - [x] Fix the verified header clipping above the 760px breakpoint and add a regression test. Addressed alongside Stage 2 at the maintainer's request.
-- [ ] Refine the assembled workspace, including the sidebar, selected command, and history panels. Review empty and populated history, long labels, and the narrow layout in both themes before proceeding.
+- [x] Refine the assembled workspace, including the sidebar, selected command, and history panels. Verify empty and populated history, long labels, and the narrow layout in both themes.
+- [ ] Review the workspace treatment with the maintainer before integrated verification.
 
 ### Stage 4 — Integrated verification and human review
 
@@ -104,10 +105,22 @@ The palette now uses a shared 16px inset for the title, search icon, group label
 
 Chromium verified alignment, gutters, search focus, hover and active-state distinction, filtered and empty results, and focus and selection outlines in forced colours. App and Storybook captures covered 1200px and 390px in both themes. The header fits at 760px, 761px, 820px, and 900px. Both production builds and lint passed, along with 151 Vitest and 45 Playwright tests. The final header regression rerun passed in Chromium, Firefox, and WebKit. The passing palette keyboard story still emitted React `act()` warnings.
 
+### Workspace refinement
+
+The workspace panels use matching insets and natural height, with the Last selected content at the top. The page-matched surfaces and icon colour pairs carry through from the accepted baseline. The history list uses consistent spacing, and the clear control's label wraps independently of its icon. Header controls share a minimum height and show immediate hover feedback. The trigger's existing opacity transition was removed because its opacity had no state change.
+
+At 390px with one history entry, the Last selected panel measured 171px high, down from the 320px baseline minimum. Chromium also verified the app and Storybook in both themes at 1200px and 390px with 16px default text, and at 360px and 761px with a 20px default. Empty, populated and full history and the long-label story remained usable. The selected-command icon can wrap onto its own line, preserving word boundaries when the 20px default leaves too little room alongside it. The sampled layouts had no horizontal document overflow, the Theme control retained a visible focus outline in forced colours, and the intermediate header still fit.
+
+Lint and both production builds passed. The stage's full run passed 151 Vitest tests and 45 Playwright tests. After the final wrap adjustment, rebuilt app and Storybook previews passed the Chromium layout and word-wrap checks.
+
+The workspace review surfaced BrowserUX's orange scrollbar hover colour. The shared base maps it to secondary text in each theme and keeps BrowserUX's forced-colours behaviour. The app build and CSS checks passed. Chromium confirmed the hover token on the page and palette list in both themes.
+
+Maintainer feedback on the Last selected panel reversed the top-aligned, compact treatment. The panel again anchors its content at the bottom and uses the original insets and minimum heights. It retains the icon and label wrapping needed for enlarged text. The app and Storybook builds and CSS checks passed. Chromium verified the restored bottom insets and long-label wrapping in both themes.
+
 ## Completion summary
 
-- **Outcome:** Palette refinement and header clipping fix ready for review.
+- **Outcome:** Palette refinement accepted. Workspace refinement and the header clipping fix are ready for integrated review.
 - **Verification results:** See the baseline and implementation notes for the browser checks, test totals, and warnings.
-- **Outstanding issues:** Maintainer review of the palette and the rest of Stage 3.
+- **Outstanding issues:** Maintainer review of the workspace before Stage 4 integrated verification.
 - **Deferred work:** Storybook documentation refinement.
 - **Related commits or pull requests:** Pending implementation.
