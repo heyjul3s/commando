@@ -2,7 +2,7 @@
 
 - **Created:** 2026-12-04
 - **Updated:** 2026-12-05
-- **Status:** In Progress
+- **Status:** Complete
 
 ## Objective
 
@@ -69,7 +69,7 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 ### Stage 4 — Verification and human review
 
 - [x] Verify the built Storybook, check links and representative stories in both themes, run the automated checks, and prepare the revised docs for review.
-- [ ] Record maintainer sign-off on the revised navigation and representative pages.
+- [x] Record maintainer sign-off on the revised navigation and representative pages.
 
 ## Acceptance criteria
 
@@ -77,7 +77,7 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 - [x] **AC-02** Each component overview explains its purpose and integration needs near the start, with a representative preview. Additional examples and maintainer details are easy to find. Documented states match the rendered examples.
 - [x] **AC-03** Representative documentation, including Design Tokens, is readable at desktop and narrow viewport widths, including 320 CSS px where applicable under WCAG 2.2 AA reflow requirements. No unnecessary page-wide horizontal overflow occurs. At 200% text enlargement, prose and essential navigation remain usable. Long prose and full-width examples are sized independently. Content requiring two-dimensional presentation may use contained scrolling where appropriate.
 - [x] **AC-04** Live token samples render their intended themes, ordinary stories follow the toolbar, and explicit overrides remain scoped. Existing story interactions and automated accessibility checks pass.
-- [ ] **AC-05** The Storybook production build and applicable lint checks pass. The maintainer reviews the revised navigation and representative pages.
+- [x] **AC-05** The Storybook production build and applicable lint checks pass. The maintainer reviews the revised navigation and representative pages.
 
 ## Verification
 
@@ -116,14 +116,14 @@ The production Storybook and app builds, lint, and all 60 Storybook browser test
 
 Chromium loaded the built manager and direct docs and story URLs at a local `/commando/storybook/` mount. The checked JavaScript, CSS, and font assets resolved. The sidebar and workspace stories followed the toolbar. The deliberate Dark sidebar example left the next story in the toolbar theme. The token samples retained their light and dark colours independently, and the same-origin app's saved preference remained System.
 
-Rechecked all 13 authored pages at 1100px, 360px and 320px, including 200% text at 1100px and 320px. No page-wide horizontal overflow was detected. Keyboard navigation and visible link focus worked in the 320px manager, and the sample contrast checks passed. Review captures are ready for the maintainer.
+Rechecked all 13 authored pages at 1100px, 360px and 320px, including 200% text at 1100px and 320px. No page-wide horizontal overflow was detected. Keyboard navigation and visible link focus worked in the 320px manager, and the sample contrast checks passed.
 
 Available Commands now places its live state beneath the component preview, in a labeled Storybook readout. Search Bar, Command Palette and Workspace Header use the same treatment. Lint, the Storybook build and all 60 browser tests passed after the change. Chromium verified the hover readout updates and fits at 320px and 900px in Light and Dark.
 
 ## Completion summary
 
-- **Outcome:** Navigation, component guides, and responsive legibility passed integrated verification and are ready for final review.
-- **Verification results:** AC-01 through AC-04 verified. The production build and lint portions of AC-05 passed. See Stage 4 for test totals, browser checks, and warnings.
-- **Outstanding issues:** AC-05 remains open for maintainer review.
+- **Outcome:** The maintainer signed off on the revised Storybook navigation and representative pages, including the final story readout and Search Bar focus refinements.
+- **Verification results:** AC-01 through AC-05 addressed. The production Storybook build, lint and all 60 Storybook browser tests passed. All 17 Search Bar Storybook tests and Stylelint passed after the focus outline change. See Stage 4 for the integrated browser checks.
+- **Outstanding issues:** The passing palette keyboard-selection test still emits the existing React `act()` warnings.
 - **Deferred work:** See out-of-scope items above.
-- **Related commits or pull requests:** `fd049f6` (navigation), `178d11d` (component and feature guides), and `d29c55e` (responsive legibility). Stage 4 verification notes are in the working tree.
+- **Related commits or pull requests:** `fd049f6` (navigation), `178d11d` (component and feature guides), `d29c55e` (responsive legibility), and `f47c197` (story readouts and focus outline).
