@@ -37,3 +37,6 @@ storybook-static
 
 ### husky
 .husky/_/
+
+# macOS
+.DS_Store
