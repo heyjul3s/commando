@@ -1,4 +1,5 @@
 import '../src/styles.css';
+import './docs.css';
 import { AppProviders } from '../src/app/providers';
 import { THEME, isThemePreference } from '../src/app/theme/theme';
 

@@ -1,7 +1,7 @@
 # SPEC-0003 — Storybook refinement
 
 - **Created:** 2026-12-04
-- **Updated:** 2026-12-04
+- **Updated:** 2026-12-05
 - **Status:** In Progress
 
 ## Objective
@@ -64,7 +64,7 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 
 ### Stage 3 — Legibility and responsive presentation
 
-- [ ] Make the token-role reference usable at narrow widths. Review prose line length, heading hierarchy, tables, and spacing between text and examples. Check the resulting pages at desktop and mobile widths and with enlarged text.
+- [x] Make the token-role reference usable at narrow widths. Review prose line length, heading hierarchy, tables, and spacing between text and examples. Check the resulting pages at desktop and mobile widths and with enlarged text.
 
 ### Stage 4 — Verification and human review
 
@@ -74,7 +74,7 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 
 - [x] **AC-01** From Getting Started, readers can reach token guidance, both feature overviews, and each component's overview and key stories. Navigation labels identify the destination, and affected internal links resolve.
 - [x] **AC-02** Each component overview explains its purpose and integration needs near the start, with a representative preview. Additional examples and maintainer details are easy to find. Documented states match the rendered examples.
-- [ ] **AC-03** Representative documentation, including Design Tokens, is readable at desktop and narrow viewport widths, including 320 CSS px where applicable under WCAG 2.2 AA reflow requirements. No unnecessary page-wide horizontal overflow occurs. At 200% text enlargement, prose and essential navigation remain usable. Long prose and full-width examples are sized independently. Content requiring two-dimensional presentation may use contained scrolling where appropriate.
+- [x] **AC-03** Representative documentation, including Design Tokens, is readable at desktop and narrow viewport widths, including 320 CSS px where applicable under WCAG 2.2 AA reflow requirements. No unnecessary page-wide horizontal overflow occurs. At 200% text enlargement, prose and essential navigation remain usable. Long prose and full-width examples are sized independently. Content requiring two-dimensional presentation may use contained scrolling where appropriate.
 - [ ] **AC-04** Live token samples render their intended themes, ordinary stories follow the toolbar, and explicit overrides remain scoped. Existing story interactions and automated accessibility checks pass.
 - [ ] **AC-05** The Storybook production build and applicable lint checks pass. The maintainer reviews the revised navigation and representative pages.
 
@@ -103,10 +103,16 @@ The seven component guides lead with purpose, one representative preview, and us
 
 Lint and the production Storybook build passed, along with all 60 Storybook browser tests. The passing palette keyboard-selection test emitted the existing React `act()` warnings. The ten affected Recent Commands tests passed again after the fixture adjustment. All 67 internal links resolve against the built index, which retains the same docs and story IDs. Chromium verified the nine edited pages in both themes, including their representative states and a link to an executable interaction. The narrow token-reference overflow remains Stage 3 work.
 
+### Stage 3 — Legibility and responsive presentation
+
+The docs stylesheet limits top-level prose to 68 characters of measure and uses relative type sizes. Component canvases retain the full content width. The token reference, Getting Started links, interaction reference, and accessibility checklist use lists that reflow instead of multi-column tables. Prose links are underlined and display a visible keyboard focus outline. Live theme sample text uses its scoped token colour and scales with the browser preference.
+
+Chromium checked all 13 authored pages at 1100px, 360px and 320px, including 1100px and 320px with a 32px browser font default. No page-wide horizontal overflow was detected. At the normal desktop default, prose measured 653px at 16px with a 24px line height, while the Search Bar canvas retained 1000px. The narrow manager's menu and Design Tokens link were usable by keyboard at 200% text size. The light and dark samples' primary copy measured 16.68:1 and 13.35:1 contrast respectively and scaled to 32px. The Storybook build, lint and CSS checks passed, and all 60 Storybook browser tests passed during the stage.
+
 ## Completion summary
 
-- **Outcome:** Navigation and component documentation are ready for review.
-- **Verification results:** AC-01 and AC-02 verified in the built manager. See the Stage 1 and 2 notes for test, link, and rendered-state checks.
-- **Outstanding issues:** Responsive legibility and integrated review remain pending.
+- **Outcome:** Navigation, component guides, and the responsive legibility pass are ready for review.
+- **Verification results:** AC-01 through AC-03 verified. See the stage notes for link, story, reflow, contrast, and keyboard checks.
+- **Outstanding issues:** Stage 4 integrated verification and maintainer review remain pending.
 - **Deferred work:** See out-of-scope items above.
 - **Related commits or pull requests:** Pending implementation.

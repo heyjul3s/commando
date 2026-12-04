@@ -10,52 +10,11 @@ interaction stories.
 
 ## State vocabulary
 
-<table>
-  <thead>
-    <tr>
-      <th scope="col">Term</th>
-      <th scope="col">Meaning</th>
-      <th scope="col">Owner</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Open</td>
-      <td>The palette dialog is visible</td>
-      <td>
-        Palette store: <code>isOpen</code>
-      </td>
-    </tr>
-    <tr>
-      <td>Query</td>
-      <td>Text used to filter the catalogue</td>
-      <td>
-        Palette store: <code>query</code>
-      </td>
-    </tr>
-    <tr>
-      <td>Highlighted</td>
-      <td>Current candidate in the displayed result order</td>
-      <td>
-        Palette store: <code>activeIndex</code>
-      </td>
-    </tr>
-    <tr>
-      <td>Selected</td>
-      <td>Last command chosen for the workspace demo</td>
-      <td>
-        Workspace store: <code>selectedCommand</code>
-      </td>
-    </tr>
-    <tr>
-      <td>Recent</td>
-      <td>Unique command IDs ordered by most recent choice</td>
-      <td>
-        Workspace store: <code>recentCommandIds</code>
-      </td>
-    </tr>
-  </tbody>
-</table>
+- **Open** means the dialog is visible. The palette store tracks it in `isOpen`.
+- **Query** is the filter text in the palette store's `query`.
+- **Highlighted** means the command is the current candidate. The palette store tracks it by `activeIndex` in display order.
+- **Selected** is the last chosen command, stored as `selectedCommand` in the workspace.
+- **Recent** is the workspace's list of distinct command IDs, newest choice first, stored as `recentCommandIds`.
 
 The demo records a chosen command; it does not perform the navigation or external
 action described by every command label.
@@ -79,38 +38,11 @@ does not clear the workspace or its history.
 
 ## Keyboard scope
 
-<table>
-  <thead>
-    <tr>
-      <th scope="col">Input</th>
-      <th scope="col">Current implementation</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Command+K / Control+K</td>
-      <td>Application-level toggle shortcut</td>
-    </tr>
-    <tr>
-      <td>Escape</td>
-      <td>Palette keyboard hook closes the open palette and ignores IME composition</td>
-    </tr>
-    <tr>
-      <td>Tab / Shift+Tab</td>
-      <td>Tab and Shift+Tab wrap within the dialog through focus-trap-react</td>
-    </tr>
-    <tr>
-      <td>Enter / Space on a command button</td>
-      <td>Native button activation invokes its click handler</td>
-    </tr>
-    <tr>
-      <td>Arrow keys and Enter in search</td>
-      <td>
-        ArrowUp and ArrowDown wrap through filtered results; Enter selects the highlighted command
-      </td>
-    </tr>
-  </tbody>
-</table>
+- **Command+K or Control+K** toggles the palette from the application.
+- **Escape** closes the open palette. The palette keyboard hook ignores IME composition.
+- **Tab and Shift+Tab** wrap within the dialog through the focus trap.
+- **Enter or Space on a command button** uses the button's native click behaviour.
+- **Arrow keys and Enter in search** move through the filtered results with wraparound or choose the highlighted command.
 
 Search navigation runs on the input; the palette keyboard hook handles Escape.
 Both ignore already-handled events and IME composition so confirmation and

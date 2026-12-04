@@ -17,16 +17,23 @@ The foundation files under `src/styles/` define three levels of use.
 
 ## Choose by purpose
 
-| Role               | Examples                                                                     | Use                                                                                                                     |
-| ------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Surface            | `--color-surface-base`, `--color-surface-raised`, `--color-surface-floating` | Page and workspace, raised groups, and floating dialogs                                                                 |
-| Interaction        | `--color-surface-hover`, `--color-surface-selected`, `--color-text-selected` | Distinguish a hovered option from the current candidate. Pair the selected surface and text with a contrasting outline. |
-| Text               | `--color-text-primary`, `--color-text-secondary`                             | Main labels and supporting text                                                                                         |
-| Accent             | `--color-accent-primary`, `--color-accent-secondary`                         | Theme-specific orange for emphasis and secondary accents                                                                |
-| Border             | `--color-border-subtle`, `--color-border-strong`                             | Decorative separation and meaningful control boundaries                                                                 |
-| Typography         | `--font-size-body`, `--font-weight-title`, `--line-height-interactive`       | Assign an agreed type role to text or controls                                                                          |
-| Spacing and radius | `--spacing-16`, `--radius-8`                                                 | Use the primitive directly when it matches the intended value                                                           |
-| Motion             | `--duration-300`, `--duration-400`                                           | Functional motion durations. Choose timings in context and respect reduced motion.                                      |
+- **Surfaces** use `--color-surface-base` for the workspace, `--color-surface-raised`
+  for raised groups, and `--color-surface-floating` for dialogs.
+- **Interaction** uses `--color-surface-hover` for hover. Pair
+  `--color-surface-selected` and `--color-text-selected` with a contrasting outline
+  for the active option.
+- **Text** uses `--color-text-primary` for main labels and
+  `--color-text-secondary` for supporting copy.
+- **Accents** use `--color-accent-primary` and `--color-accent-secondary` for
+  theme-specific orange emphasis.
+- **Borders** use `--color-border-subtle` for decorative separation and
+  `--color-border-strong` for meaningful control boundaries.
+- **Typography** uses roles such as `--font-size-body`, `--font-weight-title`,
+  and `--line-height-interactive`.
+- **Spacing and radius** can use primitives such as `--spacing-16` and
+  `--radius-8` directly where those values fit.
+- **Motion** uses primitives such as `--duration-300` and `--duration-400`.
+  Choose timings in context and respect reduced motion.
 
 The colour primitives use the original Commando neutrals and oranges. Tonal
 layering supplies most of the visual depth. The existing palette scrim and shadow
@@ -45,10 +52,11 @@ Both samples keep their theme when the Storybook preview theme changes.
   }}
 >
   <section
+    className="docs-theme-sample"
     data-theme="light"
     aria-label="Light token sample"
     style={{
-      padding: 'var(--spacing-24)',
+      padding: 'clamp(var(--spacing-8), 4vw, var(--spacing-24))',
       borderRadius: 'var(--radius-8)',
       background: 'var(--color-surface-base)',
       color: 'var(--color-text-primary)',
@@ -57,14 +65,14 @@ Both samples keep their theme when the Storybook preview theme changes.
     <h3 style={{ color: 'inherit', marginTop: 0 }}>Default light theme</h3>
     <div
       style={{
-        padding: 'var(--spacing-16)',
+        padding: 'clamp(var(--spacing-4), 3vw, var(--spacing-16))',
         border: '1px solid var(--color-border-strong)',
         borderRadius: 'var(--radius-8)',
         background: 'var(--color-surface-raised)',
       }}
     >
       <p style={{ color: 'var(--color-text-primary)', marginTop: 0 }}>
-        Raised surface and primary text
+        <span>Raised surface and primary text</span>
       </p>
       <p style={{ color: 'var(--color-text-secondary)' }}>Supporting text</p>
       <div
@@ -82,10 +90,11 @@ Both samples keep their theme when the Storybook preview theme changes.
     </div>
   </section>
   <section
+    className="docs-theme-sample"
     data-theme="dark"
     aria-label="Dark token sample"
     style={{
-      padding: 'var(--spacing-24)',
+      padding: 'clamp(var(--spacing-8), 4vw, var(--spacing-24))',
       borderRadius: 'var(--radius-8)',
       background: 'var(--color-surface-base)',
       color: 'var(--color-text-primary)',
@@ -94,14 +103,14 @@ Both samples keep their theme when the Storybook preview theme changes.
     <h3 style={{ color: 'inherit', marginTop: 0 }}>Dark theme override</h3>
     <div
       style={{
-        padding: 'var(--spacing-16)',
+        padding: 'clamp(var(--spacing-4), 3vw, var(--spacing-16))',
         border: '1px solid var(--color-border-strong)',
         borderRadius: 'var(--radius-8)',
         background: 'var(--color-surface-raised)',
       }}
     >
       <p style={{ color: 'var(--color-text-primary)', marginTop: 0 }}>
-        Raised surface and primary text
+        <span>Raised surface and primary text</span>
       </p>
       <p style={{ color: 'var(--color-text-secondary)' }}>Supporting text</p>
       <div

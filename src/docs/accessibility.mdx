@@ -4,53 +4,19 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Accessibility
 
-Storybook's accessibility panel is one part of review. It can identify many
-markup and contrast problems, but a clean automated result does not establish
-complete keyboard or screen-reader support.
+Commando targets **WCAG 2.2 Level AA**. Storybook's accessibility panel helps
+identify markup and contrast issues. Manual review covers keyboard behaviour,
+assistive-technology support, and other criteria outside the automated checks.
 
 ## What to inspect
 
-<table>
-  <thead>
-    <tr>
-      <th scope="col">Area</th>
-      <th scope="col">Review</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Names</td>
-      <td>Search, close, history clearing, and the dialog have meaningful accessible names</td>
-    </tr>
-    <tr>
-      <td>Keyboard</td>
-      <td>Opening, choosing, dismissing, and clearing can be completed without a pointer</td>
-    </tr>
-    <tr>
-      <td>Focus</td>
-      <td>
-        Focus is visible, enters the dialog, stays within a modal, and returns appropriately on
-        close
-      </td>
-    </tr>
-    <tr>
-      <td>State</td>
-      <td>Highlighted options expose their state consistently with what users see</td>
-    </tr>
-    <tr>
-      <td>Input methods</td>
-      <td>Composition keys do not execute commands or dismiss the interface prematurely</td>
-    </tr>
-    <tr>
-      <td>Layout</td>
-      <td>Long labels, zoom, narrow viewports, and scrolling preserve access to content</td>
-    </tr>
-    <tr>
-      <td>Colour</td>
-      <td>Text, controls, and state indicators are evaluated against their actual surfaces</td>
-    </tr>
-  </tbody>
-</table>
+- **Names** — Search, close, history clearing, and the dialog have meaningful accessible names.
+- **Keyboard** — Opening, choosing, dismissing, and clearing work without a pointer.
+- **Focus** — Focus is visible, enters the dialog, stays inside the modal, and returns appropriately on close.
+- **State** — Highlighted options expose the same state visually and to assistive technology.
+- **Input methods** — Composition keys can complete text entry without executing commands or dismissing the interface.
+- **Layout** — Long labels, zoom, narrow viewports, and scrolling preserve access to content.
+- **Colour** — Text, controls, and state indicators remain distinguishable on their actual surfaces.
 
 The [WAI-ARIA modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 describes contained tab navigation and appropriate focus restoration. Declaring
@@ -58,7 +24,7 @@ describes contained tab navigation and appropriate focus restoration. Declaring
 
 ## Contrast review
 
-For WCAG AA, ordinary text needs at least 4.5:1 contrast; qualifying large text
+For WCAG 2.2 AA, ordinary text needs at least 4.5:1 contrast. Qualifying large text
 needs at least 3:1. Review the actual text size and weight before applying the
 large-text exception. [Text contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 
@@ -77,7 +43,7 @@ Expand the finding and inspect the affected nodes and explanation. An
 inconclusive result means a calculation needs review; it is not a pass or a
 confirmed failure.
 
-For the standalone command list, first reproduce its production raised surface.
+For the standalone command list, first reproduce its production floating surface.
 The list's rows are mostly transparent, so the surrounding background matters.
 Then inspect clipped text, overlays, transparency, and any backgrounds the tool
 cannot determine. Axe documents several such cases in its
@@ -103,7 +69,8 @@ assembled palette for manual focus and assistive-technology review.
 
 ## Automated and manual checks
 
-The preview sets `a11y.test` to `error`. Resolve confirmed violations in the
-component or its realistic story environment. Interaction assertions should
-cover user-visible transitions; manual review should cover focus order,
-announcements, composition, and visual clarity that the assertions do not capture.
+Storybook runs the enabled axe-core rules with `a11y.test` set to `error`.
+The automated suite uses the default rule set, which covers a subset of the
+WCAG 2.2 AA criteria. Review applicable criteria that the suite does not
+check, including minimum target size. Use the assembled palette to verify
+focus order, announcements, text composition, and visual clarity.
