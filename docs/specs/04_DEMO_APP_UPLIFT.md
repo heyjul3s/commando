@@ -2,7 +2,7 @@
 
 - **Created:** 2026-12-04
 - **Updated:** 2026-12-05
-- **Status:** In Progress
+- **Status:** Complete
 
 ## Objective
 
@@ -61,19 +61,19 @@ A first-time visitor should be able to open the palette, find and choose a comma
 
 ### Stage 2 — Apply and verify the uplift
 
-- [ ] Refine the app shell layout, presentation, and guidance within the agreed scope. Check the opening, search, selection, and return-to-workspace flow in both themes before proceeding.
+- [x] Refine the app shell layout, presentation, and guidance within the agreed scope. Check the opening, search, selection, and return-to-workspace flow in both themes before proceeding.
 
 ### Stage 3 — Integration verification and human review
 
-- [ ] Update the relevant README sections and verify the showcase links. Run the automated and manual checks below, record results against the acceptance criteria, and present wide and narrow previews in both themes for maintainer review.
+- [x] Update the relevant README sections and verify the showcase links. Run the automated and manual checks below, record results against the acceptance criteria, and present wide and narrow previews in both themes for maintainer review.
 
 ## Acceptance criteria
 
-- [ ] **AC-01** A first-time visitor can identify how to open the palette, find a command, and see the result in Last selected and Recent commands. The workspace clearly presents a demo of command selection.
-- [ ] **AC-02** The app composes the refined components and shared tokens consistently in both themes. Key controls and content remain visible and usable at wide and narrow widths and with enlarged text.
-- [ ] **AC-03** Existing keyboard, pointer, focus, history, and theme behaviours pass their regression checks. Affected controls and state indicators remain legible and keyboard accessible.
-- [ ] **AC-04** The README reflects the delivered demo and Storybook, and records the AI contribution. Relevant checks and production builds pass. The maintainer reviews and accepts the composed app in both themes.
-- [ ] **AC-05** The assembled demo demonstrates a deliberate and visually distinctive identity beyond the individual component treatments. App-level composition, graphical treatments and any motion contribute to a coherent experience without compromising usability, accessibility or responsiveness. The maintainer accepts the visual outcome in both themes.
+- [x] **AC-01** A first-time visitor can identify how to open the palette, find a command, and see the result in Last selected and Recent commands. The workspace clearly presents a demo of command selection.
+- [x] **AC-02** The app composes the refined components and shared tokens consistently in both themes. Key controls and content remain visible and usable at wide and narrow widths and with enlarged text.
+- [x] **AC-03** Existing keyboard, pointer, focus, history, and theme behaviours pass their regression checks. Affected controls and state indicators remain legible and keyboard accessible.
+- [x] **AC-04** The README reflects the delivered demo and Storybook, and records the AI contribution. Relevant checks and production builds pass. The maintainer reviews and accepts the composed app in both themes.
+- [x] **AC-05** The maintainer accepts the existing app composition with the agreed detail polish in both themes. This replaces the original criterion for a more visually distinctive composition and graphical treatment. Expressive motion is deferred.
 
 ## Verification
 
@@ -112,10 +112,20 @@ The production build and the changed file's formatting check passed. Chromium ve
 
 Clear recent commands previously used the same text colour when enabled and disabled. It now uses the secondary text token while disabled. The production build and Stylelint passed. Chromium verified that the control is muted and disabled with empty history, becomes enabled after selection, and returns to its disabled state after clearing with Enter. Last selected remained visible. These checks passed at 1280px and 360px in both themes.
 
+### Stage 3 — Integration verification and human review
+
+The README now describes the demo flow, links to the application and Storybook, and records the AI contribution. Both published URLs returned HTTP 200. The local decision records link resolves in the repository.
+
+Lint and both production builds passed. All 151 Vitest tests passed, including 60 Storybook tests. All 45 Playwright app tests passed across Chromium, Firefox, and WebKit. The passing Storybook keyboard-selection test retained its existing React `act()` warnings.
+
+The Stage 2 desktop and mobile captures cover Light and Dark. In Chromium forced-colours mode at 360px, the trigger and search input had a visible outline with keyboard focus, and Escape restored focus to the trigger. These checks covered the demo flows in this spec and did not constitute a full accessibility audit.
+
+The maintainer accepted the current detail polish and requested closure. The original visual-distinctiveness criterion was superseded by acceptance of the existing composition with detail polish. Motion remains optional future work.
+
 ## Completion summary
 
-- **Outcome:** Baseline and direction reviewed. The maintainer chose detail polish within the existing layout.
-- **Verification results:** Production build and Chromium baseline walkthrough passed. See Stage 1 for widths, themes and interactions covered.
-- **Outstanding issues:** Stage 2 polish is in progress and awaits review.
-- **Deferred work:** See out-of-scope items above.
-- **Related commits or pull requests:** Pending implementation.
+- **Outcome:** Complete with the existing layout, clearer first-visit guidance, and a distinct disabled history action.
+- **Verification results:** AC-01 through AC-04 addressed and revised AC-05 accepted. See Stages 2 and 3 for the browser checks and build results.
+- **Outstanding issues:** Existing React `act()` warnings in a passing Storybook test.
+- **Deferred work:** Optional motion exploration and the items outside the agreed scope.
+- **Related commits or pull requests:** Closeout changes are in the working tree.
