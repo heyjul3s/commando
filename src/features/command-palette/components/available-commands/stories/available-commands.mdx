@@ -2,7 +2,7 @@ import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 import * as Stories from './available-commands.stories';
 import * as Interactions from './available-commands.interactions.stories';
 
-<Meta title="Features/Command Palette/Available Commands" />
+<Meta title="Features/Command Palette/Available Commands/Overview" />
 
 # Available commands
 
@@ -64,7 +64,6 @@ uses isolated memory storage so the examples neither depend on nor modify saved 
 
 ## Background and theme
 
-In the application, the palette shell supplies `--color-surface-floating`. Isolated
-list stories should reproduce that background; most rows are transparent. Theme
-selection changes the token values, while the story surface determines which
-background is actually painted. Inspect both when reviewing contrast.
+Both previews use `--color-surface-floating`. See the
+[Design Tokens guide](./?path=/docs/documentation-design-tokens--docs) for checking
+contrast in both themes.

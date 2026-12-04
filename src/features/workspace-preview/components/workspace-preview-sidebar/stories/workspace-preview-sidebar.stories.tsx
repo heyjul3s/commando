@@ -7,7 +7,7 @@ const meta = {
   component: WorkspacePreviewSidebar,
   decorators: [withSidebarFixture],
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
-  title: 'Features/Workspace Preview/Workspace Preview Sidebar/States',
+  title: 'Features/Workspace Preview/Sidebar/States',
 } satisfies Meta<typeof WorkspacePreviewSidebar>;
 
 export default meta;

@@ -2,7 +2,7 @@
 
 - **Created:** 2026-12-04
 - **Updated:** 2026-12-04
-- **Status:** Draft
+- **Status:** In Progress
 
 ## Objective
 
@@ -12,7 +12,7 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 
 - [Project definition](../PROJECT.md)
 - [SPEC-0001 — Design foundations](./01_DESIGN_FOUNDATIONS.md) and [SPEC-0002 — Component visual refinement](./02_COMPONENT_VISUAL_REFINEMENT.md)
-- [Foundations](../../src/docs/foundations.mdx), [Design Tokens](../../src/docs/design-tokens.mdx), [Interaction](../../src/docs/interaction.mdx), and [Accessibility](../../src/docs/accessibility.mdx)
+- [Getting Started](../../src/docs/foundations.mdx), [Design Tokens](../../src/docs/design-tokens.mdx), [Interaction](../../src/docs/interaction.mdx), and [Accessibility](../../src/docs/accessibility.mdx)
 - [Search Bar](../../src/features/command-palette/components/search-bar/stories/search-bar.mdx), [Command Palette dialog](../../src/features/command-palette/components/command-palette/stories/command-palette.mdx), and [Recent Commands](../../src/features/workspace-preview/components/workspace-recent-commands/stories/workspace-recent-commands.mdx)
 
 ## Scope
@@ -31,7 +31,7 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 
 ## Requirements
 
-- **REQ-01** Give readers clear paths from Foundations to token guidance, feature overviews, and component examples. Use consistent, distinct names for feature and component pages, and verify internal links wherever a title or story ID changes.
+- **REQ-01** Give readers clear paths from Getting Started to token guidance, feature overviews, and component examples. Use consistent, distinct names for feature and component pages, and verify internal links wherever a title or story ID changes.
 - **REQ-02** Lead each component overview with its purpose, a representative preview, and enough usage or provider context to integrate it. Surface relevant keyboard and accessibility guidance. Keep additional previews inline only where they illustrate a distinct decision or state. Link to the remaining States and Interactions stories. Component overview pages should follow a consistent editorial structure where applicable:
   - Purpose and representative example.
   - Usage and integration requirements.
@@ -55,7 +55,7 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 
 ### Stage 1 — Navigation and page structure
 
-- [ ] Review the existing sidebar and links. Establish a consistent route from Foundations through feature overviews to component pages. Verify updated labels and links in the rendered manager.
+- [x] Review the existing sidebar and links. Establish a consistent route from Getting Started through feature overviews to component pages. Verify updated labels and links in the rendered manager.
 
 ### Stage 2 — Component and feature documentation
 
@@ -72,7 +72,7 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 
 ## Acceptance criteria
 
-- [ ] **AC-01** From Foundations, readers can reach token guidance, both feature overviews, and each component's overview and key stories. Navigation labels identify the destination, and affected internal links resolve.
+- [x] **AC-01** From Getting Started, readers can reach token guidance, both feature overviews, and each component's overview and key stories. Navigation labels identify the destination, and affected internal links resolve.
 - [ ] **AC-02** Each component overview explains its purpose and integration needs near the start, with a representative preview. Additional examples and maintainer details are easy to find. Documented states match the rendered examples.
 - [ ] **AC-03** Representative documentation, including Design Tokens, is readable at desktop and narrow viewport widths, including 320 CSS px where applicable under WCAG 2.2 AA reflow requirements. No unnecessary page-wide horizontal overflow occurs. At 200% text enlargement, prose and essential navigation remain usable. Long prose and full-width examples are sized independently. Content requiring two-dimensional presentation may use contained scrolling where appropriate.
 - [ ] **AC-04** Live token samples render their intended themes, ordinary stories follow the toolbar, and explicit overrides remain scoped. Existing story interactions and automated accessibility checks pass.
@@ -87,12 +87,20 @@ Make Storybook easy to use as Commando's primary design-system showcase. A first
 
 ## Implementation notes
 
-The readability review found 17 embedded canvases in Search Bar, 11 in Command Palette dialog, and 10 in Recent Commands. At a 360px viewport in Chromium, the Design Tokens table rendered 439px wide and caused horizontal page overflow. Desktop prose reached a 1000px column at 14px text and 24px line height. Recheck these baselines against the current build before editing.
+### Stage 1 — Navigation and baseline
+
+Rechecked the baseline in Chromium. The manager opened Accessibility first. Search Bar rendered 17 embedded canvases, Palette Dialog 11, and Recent Commands 10. Desktop prose measured 1000px wide at 14px text and 24px line height. The 439px Design Tokens table caused page-wide overflow at both 360px and 320px. The editorial and layout stages address these findings.
+
+Getting Started is now the entry point. Feature overviews link to all seven component guides. The sidebar groups component Overview, States, and Interactions in that order where present. The clearer titles change some direct Storybook URLs. In-Storybook links resolve relative to the manager directory and target its frame because the original query-only links could open an isolated preview.
+
+The production Storybook build, lint, and all 60 Storybook browser tests passed. The passing palette keyboard-selection story emitted the existing React `act()` warnings. The built index retained all 13 authored MDX pages, one generated docs page, and all 60 stories. Checked all 19 internal links against the index. Chromium followed the routes from Getting Started through both feature overviews, all seven component guides, and their default stories under a local `/commando/storybook/` mount. The standalone Dark example and self-hosted Manrope also loaded at that path.
+
+Follow-up on the navigation review replaced JSX anchors in running feature copy and guide lists with Markdown links to the same manager routes. This keeps surrounding text inline after formatting. The final Available Commands paragraph was condensed and links to Design Tokens. All 20 internal links resolve against the built index, and Chromium verified representative paragraphs and the manager destinations.
 
 ## Completion summary
 
-- **Outcome:** Pending implementation.
-- **Verification results:** Pending implementation.
-- **Outstanding issues:** Pending baseline and maintainer review.
+- **Outcome:** Stage 1 navigation is ready for review.
+- **Verification results:** AC-01 verified in the built manager. See the Stage 1 notes for test and link checks.
+- **Outstanding issues:** Component documentation, responsive legibility, and integrated review remain pending.
 - **Deferred work:** See out-of-scope items above.
 - **Related commits or pull requests:** Pending implementation.

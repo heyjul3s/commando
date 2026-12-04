@@ -48,6 +48,17 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
+    options: {
+      storySort: {
+        method: 'alphabetical',
+        order: [
+          'Documentation',
+          ['Getting Started', 'Design Tokens', 'Interaction', 'Accessibility'],
+          'Features',
+          ['*', ['Overview', '*', ['Overview', 'States', 'Interactions']]],
+        ],
+      },
+    },
   },
 };
 

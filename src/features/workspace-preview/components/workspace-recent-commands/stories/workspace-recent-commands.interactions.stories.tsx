@@ -21,7 +21,7 @@ const meta = {
     layout: 'centered',
     recentCommandsFixture: recentCommandsFixtures.full,
   },
-  title: 'Features/Workspace Preview/Workspace Recent Commands/Interactions',
+  title: 'Features/Workspace Preview/Recent Commands/Interactions',
 } satisfies Meta<typeof WorkspaceRecentCommands>;
 
 export default meta;

@@ -16,7 +16,7 @@ const meta = {
     },
     layout: 'centered',
   },
-  title: 'Features/Workspace Preview/Workspace Recent Commands/States',
+  title: 'Features/Workspace Preview/Recent Commands/States',
 } satisfies Meta<typeof WorkspaceRecentCommands>;
 
 export default meta;

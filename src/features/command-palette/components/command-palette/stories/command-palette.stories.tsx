@@ -7,7 +7,7 @@ const meta = {
   component: CommandPalette,
   decorators: [withCommandPaletteFixture],
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
-  title: 'Features/Command Palette/Command-Palette/States',
+  title: 'Features/Command Palette/Palette Dialog/States',
 } satisfies Meta<typeof CommandPalette>;
 
 export default meta;

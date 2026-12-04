@@ -11,7 +11,7 @@ const meta = {
   component: WorkspacePreview,
   decorators: [withWorkspacePreviewFixture],
   parameters: { controls: { disable: true }, layout: 'fullscreen' },
-  title: 'Features/Workspace Preview/Workspace Preview/States',
+  title: 'Features/Workspace Preview/Workspace Layout/States',
 } satisfies Meta<typeof WorkspacePreview>;
 
 export default meta;

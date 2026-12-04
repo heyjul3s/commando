@@ -9,6 +9,15 @@ The command palette brings query input and grouped results into one modal
 surface. It uses the fixed `COMMANDS` catalogue from `src/shared/constants` and
 coordinates a choice with the workspace-preview store.
 
+## Component guides
+
+- [Palette Dialog](./?path=/docs/features-command-palette-palette-dialog-overview--docs)
+  covers the assembled modal, dismissal, and focus behaviour.
+- [Search Bar](./?path=/docs/features-command-palette-search-bar-overview--docs)
+  covers query editing and keyboard navigation.
+- [Available Commands](./?path=/docs/features-command-palette-available-commands-overview--docs)
+  covers grouped results and pointer selection.
+
 ## Composition
 
 ```text
@@ -176,7 +185,8 @@ implemented. Arrow-key navigation and Enter selection are handled on the search
 input, while the palette keyboard hook handles Escape. `focus-trap-react` contains
 focus within the dialog and restores the previously focused element on close
 when it remains available. The application makes the workspace `inert` while
-the palette is open; standalone integrations must manage their own background. The
-[interaction guide](?path=/docs/documentation-interaction--docs) and
-[accessibility guide](?path=/docs/documentation-accessibility--docs) distinguish the
-current behaviour from the intended keyboard model.
+the palette is open; standalone integrations must manage their own background.
+
+The [interaction guide](./?path=/docs/documentation-interaction--docs) and
+[accessibility guide](./?path=/docs/documentation-accessibility--docs) distinguish
+the current behaviour from the intended keyboard model.
